@@ -2,7 +2,7 @@
 import { Position, ReactFlow, useReactFlow, type Viewport } from '@xyflow/react'
 import { Maximize, Minus, Plus, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { mkCpl, SEMESTER, telusur } from '@/lib/kurikulum'
 import { useKecil, useLulus } from '@/lib/simpanan'
@@ -100,11 +100,6 @@ export default function Peta() {
 
   const pantau = useCallback((v: Viewport) => {
     setZoom(v.zoom)
-    /* Pola latar ikut bergerak bersama peta; ukurannya dilipatgandakan agar tetap terbaca di zoom kecil. */
-    let ubin = 172 * v.zoom
-    while (ubin < 84) ubin *= 2
-    const gaya = wadah.current!.style
-    gaya.setProperty('--ubin', `${ubin}px`); gaya.setProperty('--ux', `${v.x}px`); gaya.setProperty('--uy', `${v.y}px`)
     const w = ukuran().w, a = SEMESTER.filter((n) => { const x = (xSemester(n) + W / 2) * v.zoom + v.x; return x > 0 && x < w })
     const r: [number, number] | null = saring || !a.length || -v.y > (penuh.lajur - 160) * v.zoom ? null : [a[0], a[a.length - 1]]
     if (String(r) !== rentangLama.current) { rentangLama.current = String(r); setRentang(r) }
@@ -130,14 +125,12 @@ export default function Peta() {
   }, [perintah, rf, ukuran, awal, penuh, kecil, setJalur])
 
   const semua = () => { const r = wadah.current!, z = Math.min((r.clientWidth - 80) / LEBAR, (r.clientHeight - 110) / letak.tinggi); rf.setViewport({ x: (r.clientWidth - LEBAR * z) / 2, y: 24, zoom: z }, { duration: 600 }) }
-  const senter = (e: PointerEvent<HTMLDivElement>) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`) }
 
   return (
-    <div ref={wadah} className="peta absolute inset-0" data-dekat={zoom >= DEKAT} onPointerMove={senter}
+    <div ref={wadah} className="peta absolute inset-0" data-dekat={zoom >= DEKAT}
       onClick={(e) => { const t = (e.target as HTMLElement).closest<HTMLElement>('[data-kode],[data-ke-pilihan]'); if (t?.dataset.kode) pilih(t.dataset.kode === mk ? null : t.dataset.kode); else if (t) perintah.current?.kePilihan() }}
       onPointerOver={(e) => { if (e.pointerType === 'mouse') setHover((e.target as HTMLElement).closest<HTMLElement>('[data-kode]')?.dataset.kode ?? null) }} onPointerLeave={() => setHover(null)}
       onFocus={(e) => { const t = e.target as HTMLElement; if (t.dataset.kode && t.matches(':focus-visible')) tampakkan(t.dataset.kode) }}>
-      <div className="pola" aria-hidden /><div className="pola pola-senter" aria-hidden />
       <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} nodesDraggable={false} nodesConnectable={false} nodesFocusable={false} edgesFocusable={false} elementsSelectable={false}
         zoomOnScroll zoomOnDoubleClick={false} minZoom={0.08} maxZoom={1.6}
         onInit={() => { rf.setViewport(awal()); if (mk) tampakkan(mk) }} onMove={(_, v) => pantau(v)} onPaneClick={() => { if (mk) pilih(null) }} />

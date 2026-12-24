@@ -13,7 +13,7 @@ function Salin({ teks }: { teks: string }) {
   useEffect(() => { if (!sudah) return; const t = setTimeout(() => setSudah(false), 1800); return () => clearTimeout(t) }, [sudah])
   return (
     <button type="button" className="tombol-ikon -mr-1.5 size-8!" aria-label={sudah ? 'Email tersalin' : 'Salin email'}
-      onClick={() => navigator.clipboard?.writeText(teks).then(() => setSudah(true), () => {})}>{sudah ? <Check size={16} className="text-kawat" /> : <Copy size={15} />}</button>
+      onClick={() => navigator.clipboard?.writeText(teks).then(() => setSudah(true), () => {})}>{sudah ? <Check size={16} className="text-nyala" /> : <Copy size={15} />}</button>
   )
 }
 
@@ -39,7 +39,7 @@ function Bandul({ i, children }: { i: number; children: ReactNode }) {
 const Rute = () => (
   <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
     <g fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="1.6"><path d="M-10 34H52L84 66V112L98 126H290" /><path d="M-10 122H40L62 100V44L82 24H214L236 46H290" /></g>
-    <path d="M-10 78H290" fill="none" stroke="#e5a93a" strokeOpacity=".75" strokeWidth="1.8" /><circle cx="42" cy="78" r="4" fill="#e5a93a" /><circle cx="238" cy="78" r="4" fill="#e5a93a" />
+    <path d="M-10 78H290" fill="none" stroke="#bfdbfe" strokeOpacity=".75" strokeWidth="1.8" /><circle cx="42" cy="78" r="4" fill="#bfdbfe" /><circle cx="238" cy="78" r="4" fill="#bfdbfe" />
   </svg>
 )
 
@@ -58,7 +58,7 @@ function Kartu({ o, i }: { o: Orang; i: number }) {
         </div>
         <div className="px-5 pt-4 pb-4 text-center">
           <h3 className="text-[20px] leading-tight font-medium tracking-[-0.02em] text-balance">{o.nama}</h3>
-          <p className="mt-1.5 flex items-center justify-center gap-2 text-sm"><span>{o.peran}</span>{o.pembuat && <span className="rounded-md bg-emas px-2 py-0.5 text-[12px] font-semibold text-[#2b1c02]">Pembuat</span>}</p>
+          <p className="mt-1.5 flex items-center justify-center gap-2 text-sm"><span>{o.peran}</span>{o.pembuat && <span className="rounded-md bg-aksi px-2 py-0.5 text-[12px] font-semibold text-white">Pembuat</span>}</p>
           <p className="mt-1 text-[13px] text-redup">{o.prodi}</p>
         </div>
         {kontak.length > 0 && (
@@ -66,7 +66,7 @@ function Kartu({ o, i }: { o: Orang; i: number }) {
             {kontak.map(([label, url, teks]) => (
               <div key={label} className="flex h-9 items-center gap-2"><dt className="w-16.5 shrink-0 text-redup">{label}</dt>
                 <dd className="flex min-w-0 flex-1 items-center justify-between gap-1">
-                  {url ? <a href={url} draggable={false} target={label === 'Email' ? undefined : '_blank'} rel="noreferrer" className="group flex min-w-0 flex-1 items-center gap-1 font-medium hover:text-kawat"><span className="truncate">{teks}</span>{label !== 'Email' && <ArrowUpRight size={15} className="ml-auto shrink-0 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />}</a> : <span className="text-redup">Belum diisi</span>}
+                  {url ? <a href={url} draggable={false} target={label === 'Email' ? undefined : '_blank'} rel="noreferrer" className="group flex min-w-0 flex-1 items-center gap-1 font-medium hover:text-nyala"><span className="truncate">{teks}</span>{label !== 'Email' && <ArrowUpRight size={15} className="ml-auto shrink-0 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />}</a> : <span className="text-redup">Belum diisi</span>}
                   {label === 'Email' && url && <Salin teks={o.email!} />}
                 </dd></div>))}
           </dl>)}

@@ -39,7 +39,7 @@ export default function Cari({ aktif, pilih }: { aktif: IdProdi | null; pilih?: 
         <Search size={17} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-redup" aria-hidden />
         <input ref={input} value={q} type="search" role="combobox" aria-expanded={buka} aria-controls="hasil-cari" aria-autocomplete="list" aria-label="Cari mata kuliah"
           aria-activedescendant={buka && hasil[ke] ? `hasil-${ke}` : undefined} placeholder="Cari mata kuliah" autoComplete="off"
-          className="h-10 w-full rounded-[10px] bg-muka pr-10 pl-9.5 ring-1 ring-garis transition-shadow outline-none ring-inset placeholder:text-redup hover:ring-redup/50 focus:ring-2 focus:ring-kawat max-md:text-base"
+          className="h-10 w-full rounded-[10px] bg-muka pr-10 pl-9.5 ring-1 ring-garis transition-shadow outline-none ring-inset placeholder:text-redup hover:ring-redup/50 focus:ring-2 focus:ring-nyala max-md:text-base"
           onChange={(e) => { setQ(e.target.value); setKe(0) }} onFocus={() => setFokus(true)} onBlur={() => setFokus(false)}
           onKeyDown={(e) => {
             if (e.key === 'Escape') { e.preventDefault(); e.nativeEvent.stopImmediatePropagation(); tutup() }
@@ -58,7 +58,7 @@ export default function Cari({ aktif, pilih }: { aktif: IdProdi | null; pilih?: 
           {hasil.map(({ id, c }, i) => (
             <li key={id + c.kode} id={`hasil-${i}`} role="option" aria-selected={i === ke} onClick={() => ambil(i)} onMouseMove={() => i !== ke && setKe(i)}
               className="grid cursor-pointer grid-cols-[42px_1fr] items-center gap-3 rounded-lg p-2 aria-selected:bg-sorot">
-              <span className={`lencana rp r-${c.rumpun} ${c.wajib ? '' : 'lencana-pilihan'} size-10.5 text-base`}>{c.wajib ? c.semester : 'P'}</span>
+              <span className={`lencana ${c.wajib ? '' : 'lencana-pilihan'} size-10.5 text-base`}>{c.wajib ? c.semester : 'P'}</span>
               <span><span className="block leading-snug font-medium">{c.nama}</span><span className="text-[13px] text-redup">{PRODI[id].nama}, {c.kode}</span></span>
             </li>
           ))}

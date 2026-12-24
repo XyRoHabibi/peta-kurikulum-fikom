@@ -1,7 +1,7 @@
 'use client'
 import { Handle, Position, type Edge, type EdgeProps, type Node, type NodeProps } from '@xyflow/react'
 import { ArrowDown, Check } from 'lucide-react'
-import { memo, type CSSProperties } from 'react'
+import { memo, type CSSProperties, type PointerEvent } from 'react'
 import type { Mk } from '@/lib/kurikulum'
 import type { Judul } from '@/lib/tataletak'
 import Stasiun from './Stasiun'
@@ -11,13 +11,20 @@ export type NodeMk = Node<{ mk: Mk; status: Status; lulus: boolean; tunda: numbe
 export type NodeJudul = Node<{ judul: Judul; tunda: number }, 'judul'>
 export type EdgeUrutan = Edge<{ d: string; status: 'diam' | 'redup' | 'hulu' | 'hilir'; tunda: number }, 'urutan'>
 
+/* Posisi kursor dalam persen, sehingga cahaya tetap tepat di zoom berapa pun. */
+const cahaya = (e: PointerEvent<HTMLElement>) => {
+  const k = e.currentTarget, r = k.getBoundingClientRect()
+  k.style.setProperty('--cx', `${((e.clientX - r.left) / r.width) * 100}%`)
+  k.style.setProperty('--cy', `${((e.clientY - r.top) / r.height) * 100}%`)
+}
+
 export const KartuMk = memo(function KartuMk({ data: { mk, status, lulus, tunda, sebelum } }: NodeProps<NodeMk>) {
   return (
     <div className="masuk" style={{ '--tunda': `${tunda}ms` } as CSSProperties}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
-      <button type="button" data-kode={mk.kode} data-status={status} data-lulus={lulus} tabIndex={status === 'hilang' ? -1 : 0} aria-pressed={status === 'pusat'}
-        aria-label={`${mk.nama}, ${mk.sks} SKS${lulus ? ', lulus' : ''}`} className={`kartu rp r-${mk.rumpun} ${mk.wajib ? '' : 'kartu-pilihan'}`}>
-        <span className="kartu-tepi" /><span className="kartu-muka" />
+      <button type="button" onPointerMove={cahaya} data-kode={mk.kode} data-status={status} data-lulus={lulus} tabIndex={status === 'hilang' ? -1 : 0} aria-pressed={status === 'pusat'}
+        aria-label={`${mk.nama}, ${mk.sks} SKS${lulus ? ', lulus' : ''}`} className={`kartu ${mk.wajib ? '' : 'kartu-pilihan'}`}>
+        
         <span className="jauh">{mk.nama.replace('/', '/\u200b')}</span>
         <span className="dekat"><span className="truncate text-[11.5px] opacity-90">{mk.kode}</span><span className="dekat-nama">{mk.nama}</span>
           <span className="truncate text-[11.5px]"><span className="opacity-90">{sebelum ? 'Setelah ' : mk.ke.length ? 'Titik awal jalur' : 'Berdiri sendiri'}</span>{sebelum}</span></span>
@@ -42,6 +49,7 @@ export const GarisUrutan = memo(function GarisUrutan({ data }: EdgeProps<EdgeUru
   const { d, status, tunda } = data, nyala = status === 'hulu' || status === 'hilir'
   return (
     <g className="garis" data-status={status} style={{ '--tunda': `${tunda}ms` } as CSSProperties}>
+      {nyala && <path d={d} className="pendar" />}
       <path d={d} pathLength={1} className="garis-badan" />
       {nyala && <path d={d} className="manik" />}
     </g>

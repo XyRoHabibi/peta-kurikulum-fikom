@@ -32,9 +32,9 @@ export default function Kepala({ aktif, pilih }: { aktif: IdProdi | null; pilih?
     <header className="relative z-40 flex h-16 shrink-0 items-center gap-5 bg-kanvas px-6 max-md:gap-2 max-md:px-3">
       <Link href="/ti" onClick={(e) => { if (aktif === 'ti' && pilih) { e.preventDefault(); pilih(null) } }} aria-label="Peta Kurikulum Fikom UMI" className="merek flex shrink-0 items-center gap-3">
         <svg viewBox="0 0 40 40" className="size-10 shrink-0 max-md:size-9" aria-hidden>
-          <rect x="1" y="1" width="38" height="38" rx="10" className="fill-[#14463d] dark:fill-[#1f5b50]" />
+          <rect x="1" y="1" width="38" height="38" rx="10" fill="#2563eb" />
           <path className="merek-jalur" pathLength={1} d="M10 13h8l6 6v8h6" fill="none" stroke="#fff" strokeWidth="2.6" /><path d="M10 27h7" fill="none" stroke="#fff" strokeWidth="2.6" />
-          <circle cx="10" cy="13" r="3.4" fill="#e5a93a" /><circle cx="30" cy="27" r="3.4" fill="#fff" /><circle cx="10" cy="27" r="3.4" fill="#fff" />
+          <circle cx="10" cy="13" r="3.4" fill="#bfdbfe" /><circle cx="30" cy="27" r="3.4" fill="#fff" /><circle cx="10" cy="27" r="3.4" fill="#fff" />
         </svg>
         <span className="leading-tight max-lg:hidden"><span className="block text-[17px] font-semibold tracking-[-0.025em] whitespace-nowrap">Peta Kurikulum</span><span className="block text-[13px] whitespace-nowrap text-redup">Fikom UMI</span></span>
       </Link>

@@ -37,10 +37,10 @@ export default function Daftar() {
     const taut = (label: string, a: string[]) => a.length > 0 && <span className="flex flex-wrap items-center gap-1.5"><span className="text-redup">{label}</span>{a.slice(0, 3).map((k) => <button key={k} type="button" data-bunyi="" className="taut" onClick={(e) => { e.stopPropagation(); pilih(k) }}>{prodi.peta.get(k)!.nama}</button>)}{a.length > 3 && <span className="font-medium text-redup">+{a.length - 3} lainnya</span>}</span>
     const sudah = lulus.includes(c.kode)
     return (
-      <li key={c.kode} className={`baris rp r-${c.rumpun}`} data-aktif={c.kode === mk} data-redup={!!terang && !terang.has(c.kode)} onClick={() => pilih(c.kode === mk ? null : c.kode)}>
+      <li key={c.kode} className="baris" data-aktif={c.kode === mk} data-redup={!!terang && !terang.has(c.kode)} onClick={() => pilih(c.kode === mk ? null : c.kode)}>
         <Stasiun className="size-11 text-[17px]" isi={sudah ? 1 : 0}>{sudah ? <Check size={19} strokeWidth={3.2} aria-label="Lulus" /> : c.sks}</Stasiun>
         <div className="min-w-0"><button type="button" data-kode={c.kode} className="text-left text-[17px] leading-snug font-medium tracking-[-0.012em]">{c.nama}</button>
-          <p className="flex flex-wrap items-center gap-x-2 text-[13px] text-redup"><span className="tabular-nums">{c.kode}</span><span>{c.sks} SKS</span><span className="flex items-center gap-1.5"><i className="titik-rumpun size-3" />{RUMPUN[c.rumpun]}</span></p></div>
+          <p className="flex flex-wrap items-center gap-x-2 text-[13px] text-redup"><span className="tabular-nums">{c.kode}</span><span>{c.sks} SKS</span><span>{RUMPUN[c.rumpun]}</span></p></div>
         <div className="baris-taut">{taut('Setelah', c.dari)}{taut('Menuju', c.ke)}</div>
       </li>)
   }
@@ -53,7 +53,7 @@ export default function Daftar() {
         {SEMESTER.map((n) => { const a = wajib.filter((c) => c.semester === n); return (
           <section key={n} data-sem={n} className="scroll-mt-2 pt-12">
             <h2 className="flex items-center gap-3 text-[32px] leading-tight font-medium tracking-[-0.03em] max-md:text-[26px]"><Stasiun className="size-12 text-[20px] tracking-normal" isi={a.length ? jumlahSks(a.filter((c) => lulus.includes(c.kode))) / jumlahSks(a) : 0}>{n}</Stasiun>Semester {n}</h2>
-            <p className="mt-1.5 mb-3 text-redup">{a.length ? `${a.length} mata kuliah wajib, ${jumlahSks(a)} SKS` : <button type="button" className="inline-flex items-center gap-1.5 text-kawat underline" onClick={() => perintah.current?.kePilihan()}>Hanya mata kuliah pilihan<ArrowRight size={15} aria-hidden /></button>}</p>
+            <p className="mt-1.5 mb-3 text-redup">{a.length ? `${a.length} mata kuliah wajib, ${jumlahSks(a)} SKS` : <button type="button" className="inline-flex items-center gap-1.5 text-nyala underline" onClick={() => perintah.current?.kePilihan()}>Hanya mata kuliah pilihan<ArrowRight size={15} aria-hidden /></button>}</p>
             <ul className="transkrip">{a.map(baris)}</ul>
           </section>) })}
         <section data-sem="P" className="scroll-mt-2 pt-12">
