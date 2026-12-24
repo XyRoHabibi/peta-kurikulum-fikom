@@ -23,7 +23,7 @@ export default function Panel({ kode, tampilan }: { kode: string; tampilan: Tamp
     <ul className="-mx-2 mt-1.5">
       {a.map((k) => { const m = prodi.peta.get(k)!; return (
         <li key={k}><button type="button" data-buka={k} onClick={() => { pilih(k); judul.current?.focus({ preventScroll: true }) }} className="group grid w-full grid-cols-[38px_1fr_auto] items-center gap-3 rounded-lg p-2 text-left hover:bg-sorot">
-          <span className={`lencana ${m.wajib ? '' : 'lencana-pilihan'} size-9.5 text-[15px]`}>{m.wajib ? m.semester : 'P'}</span>
+          <span className={`lencana ${m.wajib ? `sem-${m.semester}` : 'lencana-pilihan'} size-9.5 text-[15px]`}>{m.wajib ? m.semester : 'P'}</span>
           <span className="leading-snug font-medium">{m.nama}</span><span className="text-[13px] whitespace-nowrap text-redup">{m.sks} SKS</span></button></li>) })}
     </ul>) : <p className="mt-1 text-sm text-redup">Tidak ada.</p>
 
@@ -53,7 +53,7 @@ export default function Panel({ kode, tampilan }: { kode: string; tampilan: Tamp
             {SEMESTER.map((n) => {
               const a = hulu.filter((x) => x.semester === n).length, b = hilir.filter((x) => x.semester === n).length
               return <div key={n} className="flex flex-col justify-end">
-                <div className="flex h-9 flex-col justify-end px-2.5 pb-1.5"><motion.i className={`block origin-bottom rounded-[2px] ${a ? 'bg-kawat' : 'bg-nyala'}`} initial={false} animate={{ height: ((a || b) / maks) * 28 }} /></div>
+                <div className="flex h-9 flex-col justify-end px-2.5 pb-1.5"><motion.i className={`block origin-bottom rounded-[2px] ${a ? 'bg-kawat' : 'batang-hilir'}`} initial={false} animate={{ height: ((a || b) / maks) * 28 }} /></div>
                 <Stasiun className={`mx-auto size-9.5 text-[13px] ${n === c.semester ? 'stasiun-ini' : a ? 'stasiun-hulu' : b ? 'stasiun-hilir' : ''}`}>{n}</Stasiun></div>
             })}
           </div>
@@ -61,7 +61,7 @@ export default function Panel({ kode, tampilan }: { kode: string; tampilan: Tamp
         <section><h3 className="font-semibold">{c.resmi ? 'Prasyarat' : 'Sebaiknya setelah'}</h3>{!c.resmi && <p className="text-sm text-redup">Saran dari topiknya, bukan prasyarat resmi</p>}{deret(c.dari)}</section>
         <section><h3 className="font-semibold">Berguna untuk</h3>{deret(c.ke)}</section>
         <section><h3 className="font-semibold">Capaian yang didukung</h3>
-          {capaian.length ? <ul className="mt-2 grid gap-4">{capaian.map(({ x, m }) => <li key={x.id}><button type="button" data-cpl-tautan={x.id} className="text-left font-medium text-nyala hover:underline" onClick={() => setCpl(x.id)}>{x.t}</button>{m.map((v) => <p key={v.id} className="mt-0.5 text-sm text-redup">{v.d}</p>)}</li>)}</ul>
+          {capaian.length ? <ul className="mt-2 grid gap-4">{capaian.map(({ x, m }) => <li key={x.id}><button type="button" data-cpl-tautan={x.id} className="text-left font-medium underline decoration-redup/50 underline-offset-3 hover:decoration-tinta" onClick={() => setCpl(x.id)}>{x.t}</button>{m.map((v) => <p key={v.id} className="mt-0.5 text-sm text-redup">{v.d}</p>)}</li>)}</ul>
             : <p className="mt-1 text-sm text-redup">Belum ada capaian yang dipetakan ke mata kuliah ini di sumber data.</p>}
         </section>
       </div>

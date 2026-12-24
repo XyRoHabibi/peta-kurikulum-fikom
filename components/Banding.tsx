@@ -17,7 +17,7 @@ export default function Banding() {
     </div>)
   const kolom = (judul: string, id: IdProdi, a: Mk[]) => (
     <div><h3 className="mb-2 text-lg font-medium">{judul} <span className="text-redup tabular-nums">{a.length}</span></h3>
-      <ul>{a.map((c) => <li key={c.kode} className="border-t border-garis"><Link href={`/${id}?mk=${c.kode}`} className="flex justify-between gap-4 py-2.5 hover:text-nyala"><span>{c.nama}</span><span className="text-[13px] whitespace-nowrap text-redup">{c.wajib ? `Semester ${c.semester}` : 'Pilihan'}</span></Link></li>)}</ul></div>)
+      <ul>{a.map((c) => <li key={c.kode} className="border-t border-garis"><Link href={`/${id}?mk=${c.kode}`} className="flex justify-between gap-4 py-2.5 hover:underline"><span>{c.nama}</span><span className="text-[13px] whitespace-nowrap text-redup">{c.wajib ? `Semester ${c.semester}` : 'Pilihan'}</span></Link></li>)}</ul></div>)
   return (
     <MotionConfig reducedMotion="user">
       <main className="flex-1 overflow-auto">

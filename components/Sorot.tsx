@@ -31,9 +31,10 @@ export default function Sorot() {
       <Menu className="tombol-polos h-9! text-[13.5px]" lebar="w-88" kanan label={<><span className="max-md:sr-only">Cara baca</span><span className="md:hidden" aria-hidden>?</span></>}>
         {() => (
           <div className="grid gap-3.5 p-3 text-[13.5px] text-redup">
+            <p><b className="font-semibold text-tinta">Warna kartu</b> makin pekat dari semester 1 sampai 8.</p>
             <p><b className="font-semibold text-tinta">Nama rumpun</b> di baris atas bisa diklik untuk menyorot mata kuliahnya. Kartu bergaris putus-putus adalah mata kuliah pilihan.</p>
-            <p><b className="font-semibold text-tinta">Angka di lingkaran</b> adalah SKS. Lingkaran menjadi biru penuh setelah mata kuliah ditandai lulus.</p>
-            <div className="grid gap-1.5"><b className="font-semibold text-tinta">Saat mata kuliah dipilih</b><p className="flex items-center gap-2.5"><i className="h-1 w-7 bg-kawat" />Sebaiknya dipelajari dulu</p><p className="flex items-center gap-2.5"><i className="h-1 w-7 bg-nyala" />Berguna untuk setelahnya</p></div>
+            <p><b className="font-semibold text-tinta">Angka di lingkaran</b> adalah SKS. Lingkaran menjadi kuning bercentang setelah mata kuliah ditandai lulus.</p>
+            <div className="grid gap-1.5"><b className="font-semibold text-tinta">Saat mata kuliah dipilih</b><p className="flex items-center gap-2.5"><i className="h-1 w-7 bg-kawat" />Sebaiknya dipelajari dulu</p><p className="flex items-center gap-2.5"><i className="batang-hilir h-1.5 w-7" />Berguna untuk setelahnya</p></div>
             <p>Garis adalah saran urutan belajar yang disusun dari topik mata kuliah, <b className="font-semibold text-tinta">bukan prasyarat resmi</b>. Rumpun juga pengelompokan untuk situs ini.</p>
             <p>Sumber: Curriculum App Fikom UMI, untuk TI dan SI. Pastikan rencana studi dengan bagian akademik.</p>
           </div>

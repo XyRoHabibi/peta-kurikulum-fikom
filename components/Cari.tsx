@@ -58,7 +58,7 @@ export default function Cari({ aktif, pilih }: { aktif: IdProdi | null; pilih?: 
           {hasil.map(({ id, c }, i) => (
             <li key={id + c.kode} id={`hasil-${i}`} role="option" aria-selected={i === ke} onClick={() => ambil(i)} onMouseMove={() => i !== ke && setKe(i)}
               className="grid cursor-pointer grid-cols-[42px_1fr] items-center gap-3 rounded-lg p-2 aria-selected:bg-sorot">
-              <span className={`lencana ${c.wajib ? '' : 'lencana-pilihan'} size-10.5 text-base`}>{c.wajib ? c.semester : 'P'}</span>
+              <span className={`lencana ${c.wajib ? `sem-${c.semester}` : 'lencana-pilihan'} size-10.5 text-base`}>{c.wajib ? c.semester : 'P'}</span>
               <span><span className="block leading-snug font-medium">{c.nama}</span><span className="text-[13px] text-redup">{PRODI[id].nama}, {c.kode}</span></span>
             </li>
           ))}

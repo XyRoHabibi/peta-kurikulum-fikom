@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: { default: 'Peta Kurikulum Fikom UMI', template: '%s | Peta Kurikulum Fikom UMI' },
   description: 'Peta interaktif kurikulum Teknik Informatika dan Sistem Informasi, Fakultas Ilmu Komputer Universitas Muslim Indonesia.',
 }
-export const viewport: Viewport = { viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f3f7fe' }, { media: '(prefers-color-scheme: dark)', color: '#0b1220' }] }
+export const viewport: Viewport = { viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#dadada' }, { media: '(prefers-color-scheme: dark)', color: '#070707' }] }
 
 const tema = `try{var t=JSON.parse(localStorage.getItem('pk-tema-2'))}catch(e){}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang')`
 

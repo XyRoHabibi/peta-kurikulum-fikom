@@ -23,7 +23,7 @@ export const KartuMk = memo(function KartuMk({ data: { mk, status, lulus, tunda,
     <div className="masuk" style={{ '--tunda': `${tunda}ms` } as CSSProperties}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
       <button type="button" onPointerMove={cahaya} data-kode={mk.kode} data-status={status} data-lulus={lulus} tabIndex={status === 'hilang' ? -1 : 0} aria-pressed={status === 'pusat'}
-        aria-label={`${mk.nama}, ${mk.sks} SKS${lulus ? ', lulus' : ''}`} className={`kartu ${mk.wajib ? '' : 'kartu-pilihan'}`}>
+        aria-label={`${mk.nama}, ${mk.sks} SKS${lulus ? ', lulus' : ''}`} className={`kartu ${mk.wajib ? `sem-${mk.semester}` : 'kartu-pilihan'}`}>
         
         <span className="jauh">{mk.nama.replace('/', '/\u200b')}</span>
         <span className="dekat"><span className="truncate text-[11.5px] opacity-90">{mk.kode}</span><span className="dekat-nama">{mk.nama}</span>
@@ -49,7 +49,7 @@ export const GarisUrutan = memo(function GarisUrutan({ data }: EdgeProps<EdgeUru
   const { d, status, tunda } = data, nyala = status === 'hulu' || status === 'hilir'
   return (
     <g className="garis" data-status={status} style={{ '--tunda': `${tunda}ms` } as CSSProperties}>
-      {nyala && <path d={d} className="pendar" />}
+      {nyala && <><path d={d} className="pendar" /><path d={d} className="selubung" /></>}
       <path d={d} pathLength={1} className="garis-badan" />
       {nyala && <path d={d} className="manik" />}
     </g>
