@@ -27,6 +27,8 @@ Pintasan: `/` atau `Ctrl K` untuk mencari, `Esc` untuk menutup pilihan.
 Butuh [Node.js](https://nodejs.org) versi 20.9.0 atau lebih baru.
 
 ```bash
+git clone https://github.com/XyRoHabibi/peta-kurikulum-fikom.git
+cd peta-kurikulum-fikom
 npm install
 npm run dev
 ```

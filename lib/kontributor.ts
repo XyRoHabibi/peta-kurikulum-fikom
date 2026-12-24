@@ -1,7 +1,7 @@
 import data from '@/data/kontributor.json'
 
-/** Repo GitHub proyek ini, misalnya 'XyRoHabibi/peta-kurikulum'. Selama kosong, jalur kode mengarah ke email pengelola. */
-export const REPO = ''
+/** Repo GitHub proyek ini. Selama kosong, jalur kode mengarah ke email pengelola. */
+export const REPO: string = 'XyRoHabibi/peta-kurikulum-fikom'
 
 /** Kontak: tidak ditulis = disembunyikan, "" = tampil sebagai "Belum diisi". */
 export type Orang = { nama: string; peran: string; pembuat?: boolean; prodi: string; foto?: string; web?: string; email?: string; linkedin?: string; github?: string }
