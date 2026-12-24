@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "@xyflow/react/base.css" layer(base);
+
+@custom-variant dark (&:where([data-tema=gelap], [data-tema=gelap] *));
+
+@theme inline {
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --color-muka: var(--muka); --color-kanvas: var(--kanvas); --color-relung: var(--relung); --color-sorot: var(--sorot); --color-garis: var(--garis);
+  --color-tinta: var(--tinta); --color-redup: var(--redup); --color-kawat: var(--kawat); --color-emas: var(--emas);
+  --shadow-kecil: 0 1px 3px oklch(.2 .03 175/.16);
+  --breakpoint-md: 861px;
+}
+
+:root {
+  color-scheme: light;
+  --muka: #fff; --kanvas: oklch(.932 .005 175); --relung: oklch(.875 .008 175); --sorot: oklch(.955 .006 175); --garis: oklch(.855 .009 175);
+  --tinta: oklch(.215 .028 178); --redup: oklch(.46 .02 178); --kawat: oklch(.5 .082 178); --emas: oklch(.765 .148 76); --titik: oklch(.83 .01 175);
+  --aksi: oklch(.29 .045 178); --di-aksi: #fff;
+  --s1: oklch(.985 .002 175); --s2: oklch(.835 .024 178); --s3: oklch(.715 .042 178); --s4: oklch(.51 .058 178); --s5: oklch(.44 .056 178); --s6: oklch(.36 .049 178); --s7: oklch(.285 .038 179); --s8: oklch(.215 .026 180);
+  --t1: var(--tinta); --t2: var(--tinta); --t3: oklch(.17 .025 178); --t4: #fff; --t5: #fff; --t6: #fff; --t7: #fff; --t8: #fff;
+}
+[data-tema=gelap] {
+  color-scheme: dark;
+  --muka: oklch(.205 .012 178); --kanvas: oklch(.15 .009 178); --relung: oklch(.265 .014 178); --sorot: oklch(.27 .016 178); --garis: oklch(.33 .016 178);
+  --tinta: oklch(.955 .005 178); --redup: oklch(.735 .014 178); --kawat: oklch(.76 .1 176); --titik: oklch(.27 .014 178);
+  --aksi: oklch(.94 .012 178); --di-aksi: oklch(.2 .03 178);
+  --s1: oklch(.235 .01 178); --s2: oklch(.262 .02 178); --s3: oklch(.292 .029 178); --s4: oklch(.328 .038 178); --s5: oklch(.366 .046 178); --s6: oklch(.405 .054 178); --s7: oklch(.445 .061 178); --s8: oklch(.485 .067 178);
+  --t1: var(--tinta); --t2: var(--tinta); --t3: #fff;
+}
+.s1 { --b: var(--s1); --t: var(--t1) } .s2 { --b: var(--s2); --t: var(--t2) } .s3 { --b: var(--s3); --t: var(--t3) } .s4 { --b: var(--s4); --t: var(--t4) }
+.s5 { --b: var(--s5); --t: var(--t5) } .s6 { --b: var(--s6); --t: var(--t6) } .s7 { --b: var(--s7); --t: var(--t7) } .s8 { --b: var(--s8); --t: var(--t8) }
+.sp { --b: var(--muka); --t: var(--tinta) }
+
+@layer base {
+  body { background: var(--kanvas); color: var(--tinta); font-size: 15px; -webkit-font-smoothing: antialiased; overflow: hidden }
+  button { cursor: pointer }
+  :focus-visible { outline: 2.5px solid var(--emas); outline-offset: 2px }
+  input::-webkit-search-cancel-button { display: none }
+}
+
+@layer components {
+  .melayang { background: var(--muka); border-radius: 14px; box-shadow: 0 0 0 1px color-mix(in oklch, var(--garis) 70%, transparent), 0 2px 6px oklch(.2 .03 178/.07), 0 18px 48px -8px oklch(.2 .03 178/.22) }
+  .tombol, .tombol-garis { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 9px; font-weight: 500; font-size: 14.5px; white-space: nowrap; transition: background-color .2s, scale .15s }
+  .tombol { background: var(--aksi); color: var(--di-aksi) } .tombol:hover { background: color-mix(in oklch, var(--aksi) 86%, var(--kawat)) }
+  .tombol-garis { box-shadow: inset 0 0 0 1px var(--garis) } .tombol-garis:hover { background: var(--sorot) }
+  .tombol:active, .tombol-garis:active, .kapsul:active { scale: .97 }
+  .tombol-polos { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 8px; font-weight: 500 } .tombol-polos:is(:hover, [aria-expanded=true]) { background: var(--sorot) }
+  .tombol-ikon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 9px; transition: background-color .2s } .tombol-ikon:hover { background: var(--sorot) }
+  .kapsul { display: flex; flex: none; align-items: center; gap: 6px; max-width: 220px; height: 36px; padding: 0 15px; border-radius: 99px; background: var(--muka); font-weight: 500; font-size: 13.5px; box-shadow: var(--shadow-kecil); transition: scale .15s, background-color .2s } .kapsul:hover { background: var(--sorot) }
+  .kapsul-aktif, .kapsul-aktif:hover { background: var(--aksi); color: var(--di-aksi) }
+  .butir { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 9px 12px; border-radius: 8px; text-align: left } .butir:hover { background: var(--sorot) }
+  .alat { display: grid; place-items: center; width: 42px; height: 42px } .alat:hover { background: var(--sorot) }
+  .lencana { display: grid; place-items: center; border-radius: 8px; background: var(--b); color: var(--t); font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--t) 14%, transparent) }
+  .lencana.sp { box-shadow: none; border: 1.5px dashed var(--redup) }
+  .pip { display: inline-flex; gap: 2.5px } .pip i { width: 6px; height: 6px; border-radius: 1.5px; background: currentColor; opacity: .8 }
+  .strip { position: relative; display: grid; place-items: center; height: 34px; background: var(--b); color: var(--t); font-weight: 600; font-size: 13px; box-shadow: inset 0 1px var(--garis), inset 0 -1px var(--garis) }
+  .grid > div:first-child > .strip { border-radius: 7px 0 0 7px } .grid > div:last-child > .strip { border-radius: 0 7px 7px 0 }
+  .strip.strip-ini { z-index: 1; border-radius: 7px !important; box-shadow: 0 0 0 2px var(--muka), 0 0 0 4.5px var(--tinta) }
+
+  /* Peralihan Peta / Daftar */
+  .alih { display: flex; align-self: stretch; gap: 2px }
+  .alih button { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--redup); transition: color .2s } .alih button > :not(.alih-tanda) { position: relative }
+  .alih button:hover, .alih [aria-pressed=true] { color: var(--tinta) } .alih [aria-pressed=true] { font-weight: 500 }
+  .alih-tanda { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--tinta) }
+  @media (max-width: 860px) {
+    .alih { position: fixed; z-index: 30; bottom: 16px; left: 50%; translate: -50% 0; padding: 4px; border-radius: 13px; background: var(--muka); box-shadow: 0 0 0 1px var(--garis), 0 12px 32px oklch(.2 .03 178/.25) }
+    .alih button { height: 42px; padding: 0 18px } .alih .alih-tanda { inset: 0; height: auto; border-radius: 10px; background: var(--aksi) } .alih [aria-pressed=true] { color: var(--di-aksi) }
+  }
+
+  .merek .alur { fill: none; stroke: #fff; stroke-width: 2.2; stroke-dasharray: 1 }
+  .merek:hover .alur { animation: tarik .7s cubic-bezier(.16, 1, .3, 1) }
+
+  /* Tiket pada tampilan Daftar */
+  .tiket-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 14px }
+  .tiket { position: relative; display: flex; flex-direction: column; border-radius: 15px; background: var(--muka); cursor: pointer; box-shadow: 0 0 0 1px color-mix(in oklch, var(--garis) 60%, transparent); transition: translate .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s, opacity .25s }
+  .tiket:hover { translate: 0 -3px; box-shadow: 0 0 0 1px var(--garis), 0 16px 32px -14px oklch(.2 .03 178/.28) }
+  .tiket[data-redup=true] { opacity: .42 } .tiket[data-aktif=true] { box-shadow: 0 0 0 2.5px var(--emas), 0 16px 32px -14px oklch(.2 .03 178/.3) }
+  .tiket-pilihan { box-shadow: none; outline: 1.5px dashed color-mix(in oklch, var(--redup) 55%, transparent); outline-offset: -1.5px }
+  .sobek { position: relative; border-top: 1.5px dashed var(--garis) }
+  .sobek::before, .sobek::after { content: ''; position: absolute; top: -9px; width: 17px; height: 17px; border-radius: 50%; background: var(--kanvas) } .sobek::before { left: -8.5px } .sobek::after { right: -8.5px }
+  .taut { padding: 3px 9px; border-radius: 6px; background: var(--sorot); text-align: left; font-weight: 500 } .taut:hover { background: var(--relung) }
+  @media (max-width: 860px) { .taut { min-height: 32px } }
+
+  /* ---------- Kontributor ---------- */
+  .dialog { margin: auto; width: fit-content; min-width: min(720px, calc(100vw - 24px)); max-width: min(1080px, calc(100vw - 24px)); max-height: min(780px, calc(100dvh - 24px)); padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--muka); color: var(--tinta);
+    box-shadow: 0 40px 90px -20px oklch(.15 .03 178/.55); opacity: 0; translate: 0 18px; transition: opacity .25s, translate .45s cubic-bezier(.16, 1, .3, 1), overlay .45s allow-discrete, display .45s allow-discrete }
+  .dialog::backdrop { background: oklch(.16 .025 178/0); transition: background-color .3s, overlay .45s allow-discrete, display .45s allow-discrete }
+  .dialog[open] { opacity: 1; translate: 0 0 } .dialog[open]::backdrop { background: oklch(.16 .025 178/.55) }
+  @starting-style { .dialog[open] { opacity: 0; translate: 0 18px } .dialog[open]::backdrop { background: oklch(.16 .025 178/0) } }
+  .panggung { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: var(--kanvas) radial-gradient(var(--titik) 1.2px, transparent 1.6px) 0 0 / 18px 18px }
+  .panggung ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 32px; width: 100%; padding: 0 40px 36px; overflow: clip }
+  .bandul { position: relative; width: 300px; padding-top: 84px; transform-origin: 50% -40px; user-select: none; cursor: grab } .bandul:active { cursor: grabbing }
+  .tali { position: absolute; top: -60px; left: 50%; width: 20px; height: 126px; translate: -50% 0; background: linear-gradient(90deg, oklch(0 0 0/.18), transparent 30% 70%, oklch(0 0 0/.18)), repeating-linear-gradient(0deg, #e5a93a 0 3px, transparent 3px 26px), #14463d }
+  .kait { position: absolute; z-index: 1; top: 62px; left: 50%; width: 26px; height: 34px; translate: -50% 0; border-radius: 6px 6px 9px 9px; background: linear-gradient(90deg, #8f9996, #e9eeec 45%, #a2aca9); box-shadow: 0 2px 4px oklch(.2 .03 178/.35) }
+  .pengenal { position: relative; border-radius: 18px; background: var(--muka); box-shadow: 0 0 0 1px color-mix(in oklch, var(--garis) 70%, transparent), 0 26px 44px -18px oklch(.2 .03 178/.45) }
+  .pengenal-atas { position: relative; display: grid; place-items: center; height: 158px; padding-top: 14px; border-radius: 18px 18px 0 0; overflow: hidden; background: #14463d }
+  .bandul:nth-child(even) .pengenal-atas { background: #0c2a25 }
+  .potret { position: relative; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 26px; background: #f4f8f6; color: #14463d; font-size: 38px; font-weight: 500; letter-spacing: -.03em; box-shadow: 0 0 0 4px color-mix(in oklch, #fff 25%, transparent) }
+  /* Langkah digambar sebagai rute: titik bernomor dihubungkan garis, berakhir di titik emas. */
+  .langkah li { position: relative; padding: 1px 0 15px 38px; font-size: 14.5px } .langkah li:last-child { padding-bottom: 0 }
+  .langkah li:not(:last-child)::before { content: ''; position: absolute; top: 12px; bottom: -12px; left: 12px; width: 2px; background: var(--kawat); opacity: .45 }
+  .nomor { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--muka); border: 2px solid var(--kawat); font-size: 12.5px; font-weight: 600 }
+  .nomor-akhir { background: var(--emas); border-color: var(--emas); color: #2b1c02 }
+  @media (max-width: 860px) {
+    .dialog { margin-bottom: 12px } .panggung ul { flex-wrap: nowrap; justify-content: safe center; width: max-content; min-width: 100%; gap: 18px; padding: 0 24px 24px } .panggung { scroll-snap-type: x mandatory } .bandul { flex: none; scroll-snap-align: center; cursor: default }
+  }
+
+  /* ---------- Peta ---------- */
+  .peta .react-flow { background: none; --xy-background-color: transparent }
+  .peta .react-flow__attribution { left: 6px; right: auto; background: none; font-size: 10px; opacity: .55 } .peta .react-flow__attribution a { color: var(--redup) }
+  .peta .react-flow__pane { cursor: grab } .peta .react-flow__pane.dragging { cursor: grabbing }
+  .peta .react-flow__node { cursor: default; pointer-events: none !important; transition: transform .52s cubic-bezier(.3, .9, .25, 1) } .peta .react-flow__node button { pointer-events: auto }
+  .peta .react-flow__handle { opacity: 0; width: 1px; height: 1px; min-width: 0; min-height: 0; border: 0; pointer-events: none }
+  .titik circle { fill: var(--titik) }
+  .senter circle { fill: var(--kawat) }
+  .senter { opacity: .75; mask: radial-gradient(circle 190px at var(--mx, -400px) var(--my, -400px), #000, transparent) }
+  .judul-alas { padding: 4px 20px 6px 0; background: var(--kanvas) }
+
+  .masuk { animation: naik .7s cubic-bezier(.16, 1, .3, 1) var(--tunda, 0ms) backwards }
+  @keyframes naik { from { opacity: 0; transform: translateY(26px) } }
+
+  .kartu { position: relative; display: block; width: 248px; height: 104px; color: var(--t); perspective: 700px; transition: opacity .3s, scale .3s cubic-bezier(.16, 1, .3, 1) }
+  .kartu-muka, .kartu-bayang { position: absolute; inset: 0; border-radius: 13px; transition: transform .35s cubic-bezier(.16, 1, .3, 1), box-shadow .25s }
+  /* Transform 3D hanya saat disentuh kursor, supaya teks kartu lain tetap tajam. */
+  .kartu:hover :is(.kartu-muka, .kartu-bayang) { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: .12s, .25s }
+  .kartu-bayang { box-shadow: 0 1px 2px oklch(.2 .03 178/.12), 0 6px 14px -6px oklch(.2 .03 178/.2) }
+  .kartu:hover .kartu-bayang { box-shadow: 0 2px 4px oklch(.2 .03 178/.12), 0 26px 38px -14px oklch(.2 .03 178/.42) }
+  .kartu-muka { overflow: hidden; background: linear-gradient(180deg, color-mix(in oklch, var(--b) 95%, #fff), var(--b) 45%);
+    --l: radial-gradient(circle at 0 50%, #0000 8.5px, #000 9px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 8.5px, #000 9px) right / 51% 100% no-repeat; mask: var(--l) }
+  .kartu-muka::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px color-mix(in oklch, #fff 22%, transparent), inset 0 0 0 1px color-mix(in oklch, var(--t) 7%, transparent) }
+  .sp .kartu-muka::after { box-shadow: none; border: 2px dashed color-mix(in oklch, var(--redup) 45%, transparent) }
+  .kilau { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle 150px at var(--gx, 50%) var(--gy, 50%), color-mix(in oklch, #fff 38%, transparent), transparent); transition: opacity .3s } .kartu:hover .kilau { opacity: 1 }
+  .s1 .kilau, .sp .kilau { background: radial-gradient(circle 150px at var(--gx, 50%) var(--gy, 50%), color-mix(in oklch, var(--kawat) 16%, transparent), transparent) }
+
+  /* Zoom semantik: jauh hanya nama, dekat jadi tiket lengkap */
+  .jauh, .dekat { position: absolute; inset: 0; transition: opacity .28s, transform .4s cubic-bezier(.16, 1, .3, 1) }
+  .jauh { display: grid; place-items: center; padding: 0 20px; text-align: center; text-wrap: balance; font-size: 24px; line-height: 1.12; font-weight: 500; letter-spacing: -.022em }
+  .dekat { display: flex; flex-direction: column; opacity: 0; transform: scale(.94) }
+  .dekat-nama { flex: 1; display: grid; place-items: center; padding: 0 20px; text-align: center; text-wrap: balance; font-size: 15.5px; line-height: 1.18; font-weight: 550; letter-spacing: -.012em }
+  .dekat-kaki { display: grid; gap: 3px; margin: 0 16px; padding: 7px 0 10px; border-top: 1.5px dashed color-mix(in oklch, var(--t) 28%, transparent); font-size: 11.5px; line-height: 1.3; text-align: left } .dekat-kaki > * { min-width: 0 }
+  [data-dekat=true] .jauh { opacity: 0; transform: scale(1.06) } [data-dekat=true] .dekat { opacity: 1; transform: none }
+
+  .port { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; translate: 0 -50%; background: var(--kanvas); border: 2.5px solid var(--kawat); opacity: .75; transition: opacity .2s, border-color .2s } .kiri { left: -5.5px } .kanan { right: -5.5px }
+  .cap { position: absolute; top: -10px; right: 16px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--emas); color: oklch(.22 .04 76); box-shadow: 0 0 0 4px var(--kanvas); animation: cap .45s cubic-bezier(.16, 1, .3, 1) }
+  @keyframes cap { from { transform: scale(2) rotate(-25deg); opacity: 0 } }
+
+  .kartu[data-status=redup] { opacity: .2 } .kartu[data-status=redup]:is(:hover, :focus-visible) { opacity: .7 }
+  .kartu[data-status=hilang] { opacity: 0; scale: .9; pointer-events: none !important; visibility: hidden; transition: opacity .25s, scale .25s, visibility 0s .25s }
+  .kartu[data-status=hulu] .kartu-bayang { box-shadow: 0 0 0 3px var(--kawat), 0 12px 24px -10px oklch(.2 .03 178/.35) }
+  .kartu[data-status=hilir] .kartu-bayang { box-shadow: 0 0 0 3px var(--emas), 0 12px 24px -10px oklch(.2 .03 178/.35) }
+  .kartu[data-status=cpl] .kartu-bayang { box-shadow: 0 0 0 3px var(--tinta), 0 12px 24px -10px oklch(.2 .03 178/.35) }
+  .kartu:is([data-status=hulu], [data-status=hilir], [data-status=pusat]) .port { opacity: 1 }
+  .kartu[data-status=hilir] .port, .kartu[data-status=pusat] .kanan { border-color: var(--emas) }
+  .kartu[data-status=pusat] { scale: 1.05 } .kartu[data-status=pusat] .kartu-bayang { box-shadow: 0 0 0 3px var(--tinta), 0 30px 44px -14px oklch(.2 .03 178/.5) }
+  .kartu:focus-visible { outline: 4px solid var(--emas); outline-offset: 7px; border-radius: 13px }
+  /* Siku pembidik pada kartu terpilih */
+  .siku { position: absolute; inset: -14px; opacity: 0; scale: 1.12; transition: opacity .25s, scale .45s cubic-bezier(.16, 1, .3, 1); pointer-events: none; --g: var(--tinta);
+    background: linear-gradient(var(--g) 0 0) 0 0 / 22px 3px, linear-gradient(var(--g) 0 0) 0 0 / 3px 22px, linear-gradient(var(--g) 0 0) 100% 0 / 22px 3px, linear-gradient(var(--g) 0 0) 100% 0 / 3px 22px, linear-gradient(var(--g) 0 0) 0 100% / 22px 3px, linear-gradient(var(--g) 0 0) 0 100% / 3px 22px, linear-gradient(var(--g) 0 0) 100% 100% / 22px 3px, linear-gradient(var(--g) 0 0) 100% 100% / 3px 22px; background-repeat: no-repeat }
+  [data-status=pusat] .siku { opacity: 1; scale: 1 }
+  .hampa { display: grid; place-items: center; align-content: center; gap: 6px; width: 248px; height: 104px; border-radius: 13px; border: 2px dashed color-mix(in oklch, var(--redup) 40%, transparent); color: var(--redup); font-size: 19px; line-height: 1.2; transition: color .2s, border-color .2s } .hampa:hover { color: var(--tinta); border-color: var(--redup) }
+
+  .garis { --g: var(--kawat); transition: opacity .3s } .garis stop { stop-color: var(--g) } .garis[data-status=hilir] { --g: var(--emas) }
+  .garis path { fill: none; stroke-linecap: round }
+  .garis-badan { stroke-width: 2; stroke-dasharray: 1; animation: tarik .9s cubic-bezier(.5, 0, .2, 1) var(--tunda, 0ms) backwards; transition: stroke-width .2s }
+  .garis[data-status=diam] { opacity: .5 } .garis[data-status=redup] { opacity: .09 }
+  .garis:is([data-status=hulu], [data-status=hilir]) .garis-badan { stroke-width: 4 }
+  @keyframes tarik { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+  .komet { stroke: color-mix(in oklch, var(--g) 45%, #fff); stroke-width: 9; opacity: .35; stroke-dasharray: .09 1.2; animation: komet 2.1s cubic-bezier(.45, 0, .55, 1) infinite } .komet.inti { stroke: #fff; stroke-width: 3; opacity: .95 }
+  @keyframes komet { from { stroke-dashoffset: .1 } to { stroke-dashoffset: -1.05 } }
+}
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  .komet { display: none } .kartu :is(.kartu-muka, .kartu-bayang) { transform: none !important }
+}

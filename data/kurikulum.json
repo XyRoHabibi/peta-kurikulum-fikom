@@ -1,0 +1,2965 @@
+{
+ "rumpun": {
+  "i": "Keislaman & kebangsaan",
+  "m": "Matematika & logika",
+  "p": "Pemrograman & perangkat lunak",
+  "s": "Sistem, jaringan & keamanan",
+  "d": "Data & kecerdasan buatan",
+  "b": "Bisnis, tata kelola & profesi",
+  "r": "Riset & pengabdian"
+ },
+ "prodi": {
+  "ti": {
+   "nama": "Teknik Informatika",
+   "mk": [
+    {
+     "k": "130101RN2",
+     "n": "Agama",
+     "s": 2,
+     "sem": 1,
+     "w": true,
+     "r": "i"
+    },
+    {
+     "k": "130102RN2",
+     "n": "Pancasila",
+     "s": 2,
+     "sem": 1,
+     "w": true,
+     "r": "i"
+    },
+    {
+     "k": "130103RN2",
+     "n": "Bahasa Indonesia",
+     "s": 2,
+     "sem": 1,
+     "w": true,
+     "r": "i"
+    },
+    {
+     "k": "130104RP3",
+     "n": "Kalkulus",
+     "s": 3,
+     "sem": 1,
+     "w": true,
+     "r": "m"
+    },
+    {
+     "k": "130105RP3",
+     "n": "Logika Matematika",
+     "s": 3,
+     "sem": 1,
+     "w": true,
+     "r": "m",
+     "d": "Sistem berpikir logis dan penalaran matematis dalam ilmu komputer: logika proposisional, logika predikat, metode pembuktian, dan aljabar boolean, beserta aplikasinya dalam sirkuit digital dan pemrograman."
+    },
+    {
+     "k": "130106RP4",
+     "n": "Pengenalan Pemrograman",
+     "s": 4,
+     "sem": 1,
+     "w": true,
+     "r": "p",
+     "d": "Fondasi keterampilan pemrograman: sintaks dan struktur bahasa C++, tipe data, operator, struktur kontrol, fungsi, array, string, serta pengenalan pointer. Bersinergi dengan Algoritma Pemrograman dan menjadi persiapan untuk Struktur Data."
+    },
+    {
+     "k": "130107RP4",
+     "n": "Algoritma Pemrograman",
+     "s": 4,
+     "sem": 1,
+     "w": true,
+     "r": "p"
+    },
+    {
+     "k": "130201RK6",
+     "n": "Pencerahan Qalbu",
+     "s": 6,
+     "sem": 2,
+     "w": true,
+     "r": "i",
+     "u": [
+      "130101RN2"
+     ]
+    },
+    {
+     "k": "130202RP2",
+     "n": "Matematika Diskrit",
+     "s": 2,
+     "sem": 2,
+     "w": true,
+     "r": "m",
+     "u": [
+      "130105RP3"
+     ]
+    },
+    {
+     "k": "130203RP3",
+     "n": "Aljabar Linier",
+     "s": 3,
+     "sem": 2,
+     "w": true,
+     "r": "m",
+     "u": [
+      "130104RP3"
+     ]
+    },
+    {
+     "k": "130204RP4",
+     "n": "Basis Data",
+     "s": 4,
+     "sem": 2,
+     "w": true,
+     "r": "d"
+    },
+    {
+     "k": "130205RP3",
+     "n": "Struktur Data",
+     "s": 3,
+     "sem": 2,
+     "w": true,
+     "r": "p",
+     "u": [
+      "130106RP4",
+      "130107RP4"
+     ]
+    },
+    {
+     "k": "130206RP2",
+     "n": "Organisasi dan Arsitektur Komputer",
+     "s": 2,
+     "sem": 2,
+     "w": true,
+     "r": "s"
+    },
+    {
+     "k": "130301RK2",
+     "n": "Ilmu Dakwah",
+     "s": 2,
+     "sem": 3,
+     "w": true,
+     "r": "i",
+     "u": [
+      "130201RK6"
+     ]
+    },
+    {
+     "k": "130302RP3",
+     "n": "Statistika",
+     "s": 3,
+     "sem": 3,
+     "w": true,
+     "r": "m",
+     "u": [
+      "130104RP3"
+     ]
+    },
+    {
+     "k": "130303RP3",
+     "n": "Rekayasa Perangkat Lunak",
+     "s": 3,
+     "sem": 3,
+     "w": true,
+     "r": "p",
+     "u": [
+      "130204RP4"
+     ]
+    },
+    {
+     "k": "130304RP4",
+     "n": "Jaringan Komputer",
+     "s": 4,
+     "sem": 3,
+     "w": true,
+     "r": "s",
+     "u": [
+      "130206RP2"
+     ]
+    },
+    {
+     "k": "130305RP4",
+     "n": "Sistem Operasi",
+     "s": 4,
+     "sem": 3,
+     "w": true,
+     "r": "s",
+     "u": [
+      "130206RP2"
+     ]
+    },
+    {
+     "k": "130306RP3",
+     "n": "Human Computer Interaction",
+     "s": 3,
+     "sem": 3,
+     "w": true,
+     "r": "p"
+    },
+    {
+     "k": "130307RP3",
+     "n": "Keamanan Data dan Informasi",
+     "s": 3,
+     "sem": 3,
+     "w": true,
+     "r": "s"
+    },
+    {
+     "k": "130308RP2",
+     "n": "Etika dan Profesi",
+     "s": 2,
+     "sem": 3,
+     "w": true,
+     "r": "b"
+    },
+    {
+     "k": "130401RK2",
+     "n": "Islam Disiplin Ilmu Komputer",
+     "s": 2,
+     "sem": 4,
+     "w": true,
+     "r": "i",
+     "u": [
+      "130301RK2"
+     ]
+    },
+    {
+     "k": "130402RN2",
+     "n": "Kewarganegaraan",
+     "s": 2,
+     "sem": 4,
+     "w": true,
+     "r": "i",
+     "u": [
+      "130102RN2"
+     ]
+    },
+    {
+     "k": "130403RP3",
+     "n": "Kompleksitas Algoritma",
+     "s": 3,
+     "sem": 4,
+     "w": true,
+     "r": "m",
+     "u": [
+      "130205RP3",
+      "130202RP2"
+     ]
+    },
+    {
+     "k": "130404RP3",
+     "n": "Pemrograman Berorientasi Objek",
+     "s": 3,
+     "sem": 4,
+     "w": true,
+     "r": "p",
+     "u": [
+      "130205RP3"
+     ]
+    },
+    {
+     "k": "130405RP3",
+     "n": "Kecerdasan Buatan",
+     "s": 3,
+     "sem": 4,
+     "w": true,
+     "r": "d",
+     "u": [
+      "130205RP3",
+      "130202RP2"
+     ]
+    },
+    {
+     "k": "130406RP3",
+     "n": "Pengolahan Citra Digital",
+     "s": 3,
+     "sem": 4,
+     "w": true,
+     "r": "d",
+     "u": [
+      "130203RP3"
+     ]
+    },
+    {
+     "k": "130407RP3",
+     "n": "Machine Learning",
+     "s": 3,
+     "sem": 4,
+     "w": true,
+     "r": "d",
+     "u": [
+      "130302RP3",
+      "130203RP3"
+     ]
+    },
+    {
+     "k": "130408RP3",
+     "n": "Kerja Praktek/Magang",
+     "s": 3,
+     "sem": 4,
+     "w": true,
+     "r": "r"
+    },
+    {
+     "k": "130501RP3",
+     "n": "Analisis dan Desain Perangkat Lunak",
+     "s": 3,
+     "sem": 5,
+     "w": true,
+     "r": "p",
+     "u": [
+      "130303RP3"
+     ]
+    },
+    {
+     "k": "130502RP3",
+     "n": "Komputasi Paralel dan Terdistribusi",
+     "s": 3,
+     "sem": 5,
+     "w": true,
+     "r": "s",
+     "u": [
+      "130305RP4"
+     ]
+    },
+    {
+     "k": "130503RP3",
+     "n": "Internet of Things",
+     "s": 3,
+     "sem": 5,
+     "w": true,
+     "r": "s",
+     "u": [
+      "130304RP4"
+     ]
+    },
+    {
+     "k": "130504RP3",
+     "n": "Metodologi Penelitian",
+     "s": 3,
+     "sem": 5,
+     "w": true,
+     "r": "r"
+    },
+    {
+     "k": "130505RP3",
+     "n": "Manajemen Proyek Teknologi Informasi",
+     "s": 3,
+     "sem": 5,
+     "w": true,
+     "r": "b"
+    },
+    {
+     "k": "130501AM3",
+     "n": "Data Mining",
+     "s": 3,
+     "sem": 5,
+     "w": false,
+     "r": "d",
+     "u": [
+      "130204RP4",
+      "130407RP3"
+     ]
+    },
+    {
+     "k": "130502AM3",
+     "n": "Natural Language Processing",
+     "s": 3,
+     "sem": 5,
+     "w": false,
+     "r": "d",
+     "u": [
+      "130407RP3"
+     ]
+    },
+    {
+     "k": "130503AM3",
+     "n": "Teknologi Blockchain",
+     "s": 3,
+     "sem": 5,
+     "w": false,
+     "r": "s",
+     "u": [
+      "130307RP3"
+     ]
+    },
+    {
+     "k": "130504AM3",
+     "n": "Web Semantic",
+     "s": 3,
+     "sem": 5,
+     "w": false,
+     "r": "p",
+     "u": [
+      "130204RP4"
+     ]
+    },
+    {
+     "k": "130601RP4",
+     "n": "Pemrograman Berbasis Platform",
+     "s": 4,
+     "sem": 6,
+     "w": true,
+     "r": "p",
+     "u": [
+      "130404RP3",
+      "130306RP3"
+     ]
+    },
+    {
+     "k": "130602RP3",
+     "n": "Cloud Computing",
+     "s": 3,
+     "sem": 6,
+     "w": true,
+     "r": "s",
+     "u": [
+      "130304RP4",
+      "130305RP4"
+     ]
+    },
+    {
+     "k": "130603RP3",
+     "n": "Big Data",
+     "s": 3,
+     "sem": 6,
+     "w": true,
+     "r": "d",
+     "u": [
+      "130204RP4",
+      "130302RP3"
+     ]
+    },
+    {
+     "k": "130604RP3",
+     "n": "Proyek Perangkat Lunak",
+     "s": 3,
+     "sem": 6,
+     "w": true,
+     "r": "p",
+     "u": [
+      "130501RP3",
+      "130505RP3"
+     ]
+    },
+    {
+     "k": "130605RP2",
+     "n": "Hukum dan Kebijakan Teknologi",
+     "s": 2,
+     "sem": 6,
+     "w": true,
+     "r": "b"
+    },
+    {
+     "k": "130601AM3",
+     "n": "Deep Learning",
+     "s": 3,
+     "sem": 6,
+     "w": false,
+     "r": "d",
+     "u": [
+      "130407RP3"
+     ]
+    },
+    {
+     "k": "130602AM3",
+     "n": "Visualisasi Data",
+     "s": 3,
+     "sem": 6,
+     "w": false,
+     "r": "d",
+     "u": [
+      "130302RP3"
+     ]
+    },
+    {
+     "k": "130603AM3",
+     "n": "Analisis Jejaring Sosial",
+     "s": 3,
+     "sem": 6,
+     "w": false,
+     "r": "d",
+     "u": [
+      "130302RP3"
+     ]
+    },
+    {
+     "k": "130604AM3",
+     "n": "Digital Forensik",
+     "s": 3,
+     "sem": 6,
+     "w": false,
+     "r": "s",
+     "u": [
+      "130307RP3"
+     ]
+    },
+    {
+     "k": "130701AM3",
+     "n": "Strategi Algoritma",
+     "s": 3,
+     "sem": 7,
+     "w": false,
+     "r": "m",
+     "u": [
+      "130403RP3"
+     ]
+    },
+    {
+     "k": "130702AM3",
+     "n": "Wireless Sensor Network",
+     "s": 3,
+     "sem": 7,
+     "w": false,
+     "r": "s",
+     "u": [
+      "130304RP4",
+      "130503RP3"
+     ]
+    },
+    {
+     "k": "130703AM3",
+     "n": "Data Science",
+     "s": 3,
+     "sem": 7,
+     "w": false,
+     "r": "d",
+     "u": [
+      "130603RP3",
+      "130407RP3"
+     ]
+    },
+    {
+     "k": "130704AM3",
+     "n": "Computer Vision",
+     "s": 3,
+     "sem": 7,
+     "w": false,
+     "r": "d",
+     "u": [
+      "130406RP3",
+      "130407RP3"
+     ]
+    },
+    {
+     "k": "130801RP3",
+     "n": "KKN",
+     "s": 3,
+     "sem": 8,
+     "w": true,
+     "r": "r"
+    },
+    {
+     "k": "130802RP3",
+     "n": "Seminar Penelitian",
+     "s": 3,
+     "sem": 8,
+     "w": true,
+     "r": "r",
+     "u": [
+      "130504RP3"
+     ]
+    },
+    {
+     "k": "130803RP4",
+     "n": "Tugas Akhir",
+     "s": 4,
+     "sem": 8,
+     "w": true,
+     "r": "r",
+     "u": [
+      "130504RP3"
+     ]
+    }
+   ],
+   "cpl": [
+    {
+     "id": "CPL01",
+     "t": "Takwa & kewargaan",
+     "d": "Bertakwa kepada Tuhan Yang Maha Esa, taat terhadap hukum, dan disiplin dalam kehidupan bermasyarakat dan bernegara.",
+     "m": [
+      {
+       "id": "CPMK011",
+       "d": "Mampu menginternalisasi nilai-nilai ketaqwaan kepada Tuhan Yang Maha Esa.",
+       "k": [
+        "130101RN2",
+        "130102RN2",
+        "130201RK6",
+        "130301RK2",
+        "130308RP2"
+       ]
+      },
+      {
+       "id": "CPMK012",
+       "d": "Mampu menjalankan kehidupan sosial masyarakat yang berdasarkan aturan dan norma hukum yang berlaku.",
+       "k": [
+        "130101RN2",
+        "130102RN2",
+        "130201RK6",
+        "130301RK2",
+        "130308RP2",
+        "130402RN2"
+       ]
+      },
+      {
+       "id": "CPMK013",
+       "d": "Mampu menerapkan kedisiplinan dalam kehidupan bermasyarakat dan bernegara.",
+       "k": [
+        "130101RN2",
+        "130102RN2",
+        "130103RN2",
+        "130201RK6",
+        "130301RK2",
+        "130401RK2",
+        "130402RN2",
+        "130605RP2"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL02",
+     "t": "Etika & profesionalisme",
+     "d": "Menunjukkan sikap profesional melalui kepatuhan dan respon terhadap etika profesi, isu sosial serta perkembangan teknologi, kemampuan bekerjasama dalam tim multidisiplin, dan pemahaman tentang pembelajaran sepanjang hayat.",
+     "m": [
+      {
+       "id": "CPMK021",
+       "d": "Mampu mematuhi etika profesi dan merespon isu sosial serta perkembangan teknologi.",
+       "k": [
+        "130307RP3",
+        "130308RP2",
+        "130605RP2"
+       ]
+      },
+      {
+       "id": "CPMK022",
+       "d": "Mampu berkolaborasi secara efektif dalam tim multidisiplin.",
+       "k": [
+        "130408RP3",
+        "130505RP3",
+        "130604RP3",
+        "130801RP3"
+       ]
+      },
+      {
+       "id": "CPMK023",
+       "d": "Mampu memahami pentingnya pembelajaran secara berkelanjutan.",
+       "k": [
+        "130408RP3",
+        "130504RP3",
+        "130505RP3",
+        "130604RP3",
+        "130801RP3",
+        "130802RP3",
+        "130803RP4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL03",
+     "t": "Sistem komputer & algoritma",
+     "d": "Memiliki kemampuan memahami cara kerja sistem komputer serta menerapkan berbagai algoritma/metode untuk memecahkan masalah dalam suatu organisasi.",
+     "m": [
+      {
+       "id": "CPMK031",
+       "d": "Mampu memahami cara kerja sistem komputer.",
+       "k": [
+        "130206RP2",
+        "130304RP4",
+        "130305RP4"
+       ]
+      },
+      {
+       "id": "CPMK032",
+       "d": "Mampu menerapkan berbagai metode/algoritma untuk memecahkan masalah dalam suatu organisasi.",
+       "k": [
+        "130106RP4",
+        "130107RP4",
+        "130403RP3",
+        "130405RP3",
+        "130407RP3",
+        "130503RP3",
+        "130701AM3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL04",
+     "t": "Analisis computing",
+     "d": "Memiliki kompetensi dalam menganalisis persoalan computing yang kompleks untuk mengidentifikasi solusi pengelolaan proyek teknologi di bidang informatika/ilmu komputer dengan mempertimbangkan perkembangan ilmu transdisiplin.",
+     "m": [
+      {
+       "id": "CPMK041",
+       "d": "Mampu menganalisis masalah computing kompleks.",
+       "k": [
+        "130602RP3",
+        "130603RP3"
+       ]
+      },
+      {
+       "id": "CPMK042",
+       "d": "Mampu mempertimbangkan ilmu transdisiplin dalam solusi teknologi.",
+       "k": [
+        "130307RP3",
+        "130408RP3",
+        "130505RP3",
+        "130604RP3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL05",
+     "t": "Konsep teoretis",
+     "d": "Menguasai konsep teoritis dalam bidang Informatika/Ilmu Komputer untuk mendesain dan mensimulasikan aplikasi teknologi multi-platform yang sesuai dengan kebutuhan industri dan masyarakat.",
+     "m": [
+      {
+       "id": "CPMK051",
+       "d": "Mampu menguasai konsep teoritis dalam bidang Informatika/Ilmu Komputer untuk mendesain aplikasi teknologi multi-platform yang sesuai dengan kebutuhan industri dan masyarakat.",
+       "k": [
+        "130104RP3",
+        "130105RP3",
+        "130202RP2",
+        "130203RP3",
+        "130204RP4",
+        "130302RP3",
+        "130303RP3",
+        "130306RP3",
+        "130501RP3"
+       ]
+      },
+      {
+       "id": "CPMK052",
+       "d": "Mampu menguasai konsep teoritis dalam bidang Informatika/Ilmu Komputer untuk menyimulasikan aplikasi teknologi multi-platform yang sesuai dengan kebutuhan industri dan masyarakat.",
+       "k": [
+        "130104RP3",
+        "130105RP3",
+        "130202RP2",
+        "130203RP3",
+        "130204RP4",
+        "130302RP3",
+        "130303RP3",
+        "130306RP3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL06",
+     "t": "Komunikasi & kerja tim",
+     "d": "Memiliki kemampuan berkomunikasi dan melakukan presentasi dengan baik, baik secara lisan maupun tertulis, serta mampu bekerjasama dalam tim dan mengelola kelompok maupun diri sendiri.",
+     "m": [
+      {
+       "id": "CPMK061",
+       "d": "Mampu berkomunikasi dan melakukan presentasi untuk menyajikan gagasan secara lisan maupun tertulis.",
+       "k": [
+        "130308RP2",
+        "130408RP3",
+        "130505RP3",
+        "130604RP3",
+        "130605RP2",
+        "130801RP3"
+       ]
+      },
+      {
+       "id": "CPMK062",
+       "d": "Mampu bekerja sama dalam tim.",
+       "k": [
+        "130408RP3",
+        "130505RP3",
+        "130604RP3",
+        "130801RP3"
+       ]
+      },
+      {
+       "id": "CPMK063",
+       "d": "Mampu mengelola kelompok maupun diri sendiri dalam menyelesaikan proyek teknologi informasi.",
+       "k": [
+        "130103RN2",
+        "130401RK2",
+        "130408RP3",
+        "130604RP3",
+        "130801RP3",
+        "130802RP3",
+        "130803RP4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL07",
+     "t": "Karya ilmiah",
+     "d": "Memiliki kemampuan menyusun deskripsi saintifik dari hasil kajian implikasi pengembangan atau implementasi ilmu pengetahuan dan teknologi dalam bentuk skripsi atau laporan tugas akhir atau artikel ilmiah.",
+     "m": [
+      {
+       "id": "CPMK071",
+       "d": "Mampu menyusun deskripsi saintifik dari hasil kajian implikasi pengembangan atau implementasi ilmu pengetahuan dan teknologi dalam bentuk skripsi atau laporan tugas akhir.",
+       "k": [
+        "130802RP3",
+        "130803RP4"
+       ]
+      },
+      {
+       "id": "CPMK072",
+       "d": "Mampu menyusun deskripsi saintifik dari hasil kajian implikasi pengembangan atau implementasi ilmu pengetahuan dan teknologi dalam bentuk artikel ilmiah.",
+       "k": [
+        "130504RP3",
+        "130802RP3",
+        "130803RP4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL08",
+     "t": "Implementasi computing",
+     "d": "Memiliki kemampuan untuk mengimplementasikan kebutuhan computing dengan menggunakan berbagai metode/algoritma yang sesuai dengan kebutuhan pengguna.",
+     "m": [
+      {
+       "id": "CPMK081",
+       "d": "Mampu mengidentifikasi kebutuhan computing dengan benar.",
+       "k": [
+        "130305RP4",
+        "130406RP3",
+        "130502RP3",
+        "130503RP3",
+        "130602RP3",
+        "130603AM3",
+        "130604RP3"
+       ]
+      },
+      {
+       "id": "CPMK082",
+       "d": "Mampu menentukan metode/algoritma yang sesuai dengan kebutuhan computing pengguna.",
+       "k": [
+        "130205RP3",
+        "130403RP3",
+        "130405RP3",
+        "130406RP3",
+        "130407RP3",
+        "130502RP3",
+        "130503RP3",
+        "130603AM3",
+        "130604RP3"
+       ]
+      },
+      {
+       "id": "CPMK083",
+       "d": "Mampu mengkompilasikan metode/algoritma dalam suatu proses computing.",
+       "k": [
+        "130205RP3",
+        "130403RP3",
+        "130404RP3",
+        "130405RP3",
+        "130406RP3",
+        "130407RP3",
+        "130502RP3",
+        "130503RP3",
+        "130603AM3",
+        "130604RP3"
+       ]
+      },
+      {
+       "id": "CPMK084",
+       "d": "Mampu mengimplementasikan kebutuhan computing dengan sistematis.",
+       "k": [
+        "130106RP4",
+        "130107RP4",
+        "130205RP3",
+        "130404RP3",
+        "130406RP3",
+        "130407RP3",
+        "130502RP3",
+        "130503RP3",
+        "130603AM3",
+        "130603RP3"
+       ]
+      },
+      {
+       "id": "CPMK085",
+       "d": "Mampu mengolah dan menganalisis data dengan menggunakan teknik komputasi cerdas untuk mendukung pengambilan keputusan yang berbasis informasi secara sistematis sesuai standar industri.",
+       "k": [
+        "130205RP3",
+        "130501AM3",
+        "130502AM3",
+        "130601AM3",
+        "130602AM3",
+        "130703AM3",
+        "130704AM3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL09",
+     "t": "Antarmuka pengguna",
+     "d": "Memiliki kemampuan untuk membuat, menganalisis, mengevaluasi dan merancang antarmuka pengguna serta aplikasi interaktif dengan mempertimbangkan kebutuhan pengguna dan perkembangan ilmu transdisiplin.",
+     "m": [
+      {
+       "id": "CPMK091",
+       "d": "Mampu membuat dan menganalisis antarmuka pengguna serta aplikasi interaktif dengan mempertimbangkan kebutuhan pengguna.",
+       "k": [
+        "130303RP3",
+        "130306RP3",
+        "130501RP3",
+        "130601RP4"
+       ]
+      },
+      {
+       "id": "CPMK092",
+       "d": "Mampu mengevaluasi antarmuka pengguna dan aplikasi interaktif menggunakan teknik pengujian yang sesuai dan terukur.",
+       "k": [
+        "130306RP3",
+        "130501RP3",
+        "130601RP4"
+       ]
+      },
+      {
+       "id": "CPMK093",
+       "d": "Mampu merancang antarmuka pengguna dan aplikasi interaktif berdasarkan perkembangan ilmu transdisiplin.",
+       "k": [
+        "130306RP3",
+        "130601RP4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL10",
+     "t": "Solusi multi-platform",
+     "d": "Memiliki kemampuan untuk mengimplementasikan, mengevaluasi dan mengembangkan solusi berbasis computing multi-platform yang sesuai dengan kebutuhan computing dalam suatu organisasi.",
+     "m": [
+      {
+       "id": "CPMK101",
+       "d": "Mampu mengimplementasikan solusi berbasis computing multiplatform yang memenuhi kebutuhan computing dalam suatu organisasi.",
+       "k": [
+        "130206RP2",
+        "130501RP3",
+        "130601RP4",
+        "130604RP3"
+       ]
+      },
+      {
+       "id": "CPMK102",
+       "d": "Mampu mengevaluasi solusi berbasis computing multiplatform menggunakan teknik yang sesuai dan terukur.",
+       "k": [
+        "130501RP3",
+        "130601RP4",
+        "130604RP3"
+       ]
+      },
+      {
+       "id": "CPMK103",
+       "d": "Mampu mengembangkan solusi berbasis computing multi platform yang sesuai kebutuhan organisasi.",
+       "k": [
+        "130501RP3",
+        "130601RP4",
+        "130604RP3"
+       ]
+      },
+      {
+       "id": "CPMK104",
+       "d": "Mampu merancang, menerapkan, dan mengevaluasi sistem teknologi informasi yang efisien dan aman untuk mendukung operasional organisasi sesuai standar teknis industri.",
+       "k": [
+        "130503AM3",
+        "130504AM3",
+        "130604AM3",
+        "130701AM3",
+        "130702AM3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "si": {
+   "nama": "Sistem Informasi",
+   "mk": [
+    {
+     "k": "131101RN2",
+     "n": "Agama",
+     "s": 2,
+     "sem": 1,
+     "w": true,
+     "r": "i"
+    },
+    {
+     "k": "131102RN2",
+     "n": "Pancasila",
+     "s": 2,
+     "sem": 1,
+     "w": true,
+     "r": "i"
+    },
+    {
+     "k": "131103RN2",
+     "n": "Bahasa Indonesia",
+     "s": 2,
+     "sem": 1,
+     "w": true,
+     "r": "i"
+    },
+    {
+     "k": "131104RP3",
+     "n": "Matematika Diskrit",
+     "s": 3,
+     "sem": 1,
+     "w": true,
+     "r": "m"
+    },
+    {
+     "k": "131105RP2",
+     "n": "Dasar Manajemen dan Bisnis",
+     "s": 2,
+     "sem": 1,
+     "w": true,
+     "r": "b"
+    },
+    {
+     "k": "131106RP3",
+     "n": "Algoritma Pemrograman",
+     "s": 3,
+     "sem": 1,
+     "w": true,
+     "r": "p"
+    },
+    {
+     "k": "131107RP3",
+     "n": "Pengantar Teknologi Informasi",
+     "s": 3,
+     "sem": 1,
+     "w": true,
+     "r": "s"
+    },
+    {
+     "k": "131108RP3",
+     "n": "Konsep Sistem Informasi",
+     "s": 3,
+     "sem": 1,
+     "w": true,
+     "r": "b"
+    },
+    {
+     "k": "131201RK6",
+     "n": "Pencerahan Qalbu",
+     "s": 6,
+     "sem": 2,
+     "w": true,
+     "r": "i",
+     "u": [
+      "131101RN2"
+     ]
+    },
+    {
+     "k": "131202RN2",
+     "n": "Bahasa Inggris Sistem Informasi",
+     "s": 2,
+     "sem": 2,
+     "w": true,
+     "r": "i"
+    },
+    {
+     "k": "131203RN2",
+     "n": "Kewarganegaraan",
+     "s": 2,
+     "sem": 2,
+     "w": true,
+     "r": "i",
+     "u": [
+      "131102RN2"
+     ]
+    },
+    {
+     "k": "131204RP3",
+     "n": "Statistika dan Probabilitas",
+     "s": 3,
+     "sem": 2,
+     "w": true,
+     "r": "m",
+     "u": [
+      "131104RP3"
+     ]
+    },
+    {
+     "k": "131205RP3",
+     "n": "Pemrograman Berbasis Web",
+     "s": 3,
+     "sem": 2,
+     "w": true,
+     "r": "p",
+     "u": [
+      "131106RP3"
+     ]
+    },
+    {
+     "k": "131206RP4",
+     "n": "Sistem Basis Data",
+     "s": 4,
+     "sem": 2,
+     "w": true,
+     "r": "d",
+     "u": [
+      "131107RP3"
+     ]
+    },
+    {
+     "k": "131301RK2",
+     "n": "Ilmu Dakwah",
+     "s": 2,
+     "sem": 3,
+     "w": true,
+     "r": "i",
+     "u": [
+      "131201RK6"
+     ]
+    },
+    {
+     "k": "131302RP4",
+     "n": "Sistem Informasi Manajemen",
+     "s": 3,
+     "sem": 3,
+     "w": true,
+     "r": "b",
+     "u": [
+      "131108RP3",
+      "131105RP2"
+     ]
+    },
+    {
+     "k": "131303RP3",
+     "n": "Jaringan Komputer",
+     "s": 3,
+     "sem": 3,
+     "w": true,
+     "r": "s",
+     "u": [
+      "131107RP3"
+     ]
+    },
+    {
+     "k": "131304RP3",
+     "n": "Konsep Sistem Terintegrasi",
+     "s": 3,
+     "sem": 3,
+     "w": true,
+     "r": "b",
+     "u": [
+      "131108RP3"
+     ]
+    },
+    {
+     "k": "131305RP3",
+     "n": "Pemrograman Berorientasi Objek",
+     "s": 3,
+     "sem": 3,
+     "w": true,
+     "r": "p",
+     "u": [
+      "131106RP3"
+     ]
+    },
+    {
+     "k": "131306RP4",
+     "n": "Transformasi Digital",
+     "s": 4,
+     "sem": 3,
+     "w": true,
+     "r": "b",
+     "u": [
+      "131108RP3"
+     ]
+    },
+    {
+     "k": "131307RP2",
+     "n": "Etika Profesi dan Profesional",
+     "s": 2,
+     "sem": 3,
+     "w": true,
+     "r": "b"
+    },
+    {
+     "k": "131308RP3",
+     "n": "Kepemimpinan dan Manajemen Organisasi",
+     "s": 3,
+     "sem": 3,
+     "w": true,
+     "r": "b",
+     "u": [
+      "131105RP2"
+     ]
+    },
+    {
+     "k": "131401RK2",
+     "n": "Islam Disiplin Ilmu Komputer",
+     "s": 2,
+     "sem": 4,
+     "w": true,
+     "r": "i",
+     "u": [
+      "131301RK2"
+     ]
+    },
+    {
+     "k": "131402RP3",
+     "n": "Keamanan Jaringan",
+     "s": 3,
+     "sem": 4,
+     "w": true,
+     "r": "s",
+     "u": [
+      "131303RP3"
+     ]
+    },
+    {
+     "k": "131403RP4",
+     "n": "Perencanaan & Pengendalian Proyek SI",
+     "s": 4,
+     "sem": 4,
+     "w": true,
+     "r": "b",
+     "u": [
+      "131302RP4"
+     ]
+    },
+    {
+     "k": "131404RP4",
+     "n": "Analisis dan Perancangan Sistem Informasi",
+     "s": 4,
+     "sem": 4,
+     "w": true,
+     "r": "p",
+     "u": [
+      "131206RP4",
+      "131302RP4"
+     ]
+    },
+    {
+     "k": "131405RP3",
+     "n": "Pemrograman Aplikasi Bergerak",
+     "s": 3,
+     "sem": 4,
+     "w": true,
+     "r": "p",
+     "u": [
+      "131305RP3"
+     ]
+    },
+    {
+     "k": "131406RP3",
+     "n": "UI/UX Design",
+     "s": 3,
+     "sem": 4,
+     "w": true,
+     "r": "p",
+     "u": [
+      "131205RP3"
+     ]
+    },
+    {
+     "k": "131407RP3",
+     "n": "Keamanan Sistem Informasi",
+     "s": 3,
+     "sem": 4,
+     "w": true,
+     "r": "s",
+     "u": [
+      "131303RP3"
+     ]
+    },
+    {
+     "k": "131501RP3",
+     "n": "Tata Kelola Teknologi Informasi",
+     "s": 3,
+     "sem": 5,
+     "w": true,
+     "r": "b",
+     "u": [
+      "131302RP4"
+     ]
+    },
+    {
+     "k": "131502RP3",
+     "n": "Software Testing dan Quality Assurance",
+     "s": 3,
+     "sem": 5,
+     "w": true,
+     "r": "p",
+     "u": [
+      "131305RP3"
+     ],
+     "d": "Konsep, teknik, dan praktik pengujian perangkat lunak: level testing, desain test case, black box dan white box, automation testing, performance testing, serta quality assurance berdasarkan ISO 25010."
+    },
+    {
+     "k": "131503RP3",
+     "n": "Audit Sistem Informasi",
+     "s": 3,
+     "sem": 5,
+     "w": true,
+     "r": "b",
+     "u": [
+      "131407RP3"
+     ]
+    },
+    {
+     "k": "131504RP4",
+     "n": "Proyek Terapan Sistem Informasi",
+     "s": 4,
+     "sem": 5,
+     "w": true,
+     "r": "p",
+     "u": [
+      "131404RP4",
+      "131403RP4"
+     ]
+    },
+    {
+     "k": "131505RP3",
+     "n": "Metodologi Penelitian",
+     "s": 3,
+     "sem": 5,
+     "w": true,
+     "r": "r"
+    },
+    {
+     "k": "131506RP3",
+     "n": "Computational Thinking",
+     "s": 3,
+     "sem": 5,
+     "w": true,
+     "r": "m"
+    },
+    {
+     "k": "131507AM3",
+     "n": "Manajemen Resiko",
+     "s": 3,
+     "sem": 5,
+     "w": false,
+     "r": "b",
+     "u": [
+      "131403RP4"
+     ]
+    },
+    {
+     "k": "131508AM3",
+     "n": "Big Data",
+     "s": 3,
+     "sem": 5,
+     "w": false,
+     "r": "d",
+     "u": [
+      "131206RP4",
+      "131204RP3"
+     ]
+    },
+    {
+     "k": "131509AM3",
+     "n": "Manajemen Layanan TI",
+     "s": 3,
+     "sem": 5,
+     "w": false,
+     "r": "b",
+     "u": [
+      "131302RP4"
+     ]
+    },
+    {
+     "k": "131510AM3",
+     "n": "Desain Grafis",
+     "s": 3,
+     "sem": 5,
+     "w": false,
+     "r": "p"
+    },
+    {
+     "k": "131601RP3",
+     "n": "Startup Digital",
+     "s": 3,
+     "sem": 6,
+     "w": true,
+     "r": "b",
+     "u": [
+      "131306RP4"
+     ]
+    },
+    {
+     "k": "131602RP3",
+     "n": "AI for Business",
+     "s": 3,
+     "sem": 6,
+     "w": true,
+     "r": "d",
+     "u": [
+      "131204RP3"
+     ]
+    },
+    {
+     "k": "131603RP3",
+     "n": "Manajemen Hubungan Pelanggan",
+     "s": 3,
+     "sem": 6,
+     "w": true,
+     "r": "b",
+     "u": [
+      "131302RP4"
+     ]
+    },
+    {
+     "k": "131604RP3",
+     "n": "Business Intelligence",
+     "s": 3,
+     "sem": 6,
+     "w": true,
+     "r": "d",
+     "u": [
+      "131206RP4",
+      "131204RP3"
+     ]
+    },
+    {
+     "k": "131605RP3",
+     "n": "Analitik dan Visualisasi Data",
+     "s": 3,
+     "sem": 6,
+     "w": true,
+     "r": "d",
+     "u": [
+      "131206RP4",
+      "131204RP3"
+     ]
+    },
+    {
+     "k": "131606AM3",
+     "n": "E-Commerce dan Digital Marketing",
+     "s": 3,
+     "sem": 6,
+     "w": false,
+     "r": "b",
+     "u": [
+      "131306RP4"
+     ]
+    },
+    {
+     "k": "131607AM3",
+     "n": "Manajemen Proses Bisnis",
+     "s": 3,
+     "sem": 6,
+     "w": false,
+     "r": "b",
+     "u": [
+      "131304RP3"
+     ]
+    },
+    {
+     "k": "131608AM3",
+     "n": "Arsitektur Enterprise",
+     "s": 3,
+     "sem": 6,
+     "w": false,
+     "r": "b",
+     "u": [
+      "131304RP3",
+      "131501RP3"
+     ]
+    },
+    {
+     "k": "131609AM3",
+     "n": "Interaksi Manusia Komputer",
+     "s": 3,
+     "sem": 6,
+     "w": false,
+     "r": "p",
+     "u": [
+      "131406RP3"
+     ]
+    },
+    {
+     "k": "131706RP3",
+     "n": "KKN",
+     "s": 3,
+     "sem": 7,
+     "w": true,
+     "r": "r"
+    },
+    {
+     "k": "131701AM3",
+     "n": "Human Resource Management",
+     "s": 3,
+     "sem": 7,
+     "w": false,
+     "r": "b",
+     "u": [
+      "131308RP3"
+     ]
+    },
+    {
+     "k": "131702AM3",
+     "n": "Supply Chain Management",
+     "s": 3,
+     "sem": 7,
+     "w": false,
+     "r": "b",
+     "u": [
+      "131304RP3"
+     ]
+    },
+    {
+     "k": "131703AM3",
+     "n": "Islamic Financial Technology",
+     "s": 3,
+     "sem": 7,
+     "w": false,
+     "r": "b"
+    },
+    {
+     "k": "131704AM3",
+     "n": "Kemampuan Negosiasi",
+     "s": 3,
+     "sem": 7,
+     "w": false,
+     "r": "b",
+     "u": [
+      "131308RP3"
+     ]
+    },
+    {
+     "k": "131705AM3",
+     "n": "Sistem Pendukung Keputusan Bisnis",
+     "s": 3,
+     "sem": 7,
+     "w": false,
+     "r": "d",
+     "u": [
+      "131604RP3"
+     ]
+    },
+    {
+     "k": "131802RP3",
+     "n": "Seminar Penelitian",
+     "s": 3,
+     "sem": 8,
+     "w": true,
+     "r": "r",
+     "u": [
+      "131505RP3"
+     ]
+    },
+    {
+     "k": "131803RP4",
+     "n": "Tugas Akhir",
+     "s": 4,
+     "sem": 8,
+     "w": true,
+     "r": "r",
+     "u": [
+      "131505RP3"
+     ]
+    }
+   ],
+   "cpl": [
+    {
+     "id": "CPL01",
+     "t": "Takwa & kebangsaan",
+     "d": "Memiliki ketakwaan kepada Tuhan Yang Maha Esa, toleransi terhadap perbedaan, cinta tanah air, dan berkontribusi dalam kehidupan bermasyarakat, berbangsa dan bernegara berdasarkan pada Pancasila dan peraturan yang berlaku",
+     "m": [
+      {
+       "id": "CPMK0101",
+       "d": "Mampu menjelaskan konsep ketuhanan, keimanan, dan ketakwaan dalam Islam serta mengimplementasikannya dalam kehidupan sehari-hari",
+       "k": [
+        "131101RN2"
+       ]
+      },
+      {
+       "id": "CPMK0102",
+       "d": "Mampu menerapkan nilai-nilai akhlak Islami dalam interaksi akademik dan sosial dengan menunjukkan integritas dan kejujuran",
+       "k": [
+        "131101RN2",
+        "131204RP3",
+        "131706RP3"
+       ]
+      },
+      {
+       "id": "CPMK0103",
+       "d": "Mampu menganalisis hubungan Islam dengan ilmu pengetahuan dan teknologi dalam konteks keilmuan sistem informasi",
+       "k": [
+        "131101RN2"
+       ]
+      },
+      {
+       "id": "CPMK0104",
+       "d": "Mampu menjelaskan nilai-nilai Pancasila sebagai dasar negara dan ideologi bangsa Indonesia",
+       "k": [
+        "131102RN2"
+       ]
+      },
+      {
+       "id": "CPMK0106",
+       "d": "Mampu menganalisis isu-isu aktual kewarganegaraan menggunakan perspektif Pancasila",
+       "k": [
+        "131102RN2"
+       ]
+      },
+      {
+       "id": "CPMK0108",
+       "d": "Mampu mengidentifikasi penyakit hati dan menerapkan akhlak mahmudah dalam interaksi sosial",
+       "k": [
+        "131201RK6"
+       ]
+      },
+      {
+       "id": "CPMK0109",
+       "d": "Mampu menyusun rencana pengembangan spiritual pribadi dan menunjukkan internalisasi nilai-nilai spiritual dalam perilaku",
+       "k": [
+        "131201RK6"
+       ]
+      },
+      {
+       "id": "CPMK0110",
+       "d": "Mampu menjelaskan sistem ketatanegaraan Indonesia, hak dan kewajiban warga negara, serta nilainilai demokrasi Pancasila",
+       "k": [
+        "131203RN2"
+       ]
+      },
+      {
+       "id": "CPMK0111",
+       "d": "Mampu menerapkan sikap toleran, inklusif, dan menghargai keberagaman dalam kehidupan kampus",
+       "k": [
+        "131203RN2"
+       ]
+      },
+      {
+       "id": "CPMK0112",
+       "d": "Mampu merancang program kontribusi masyarakat yang berdampak nyata sesuai Pancasila dan regulasi yang berlaku",
+       "k": [
+        "131203RN2"
+       ]
+      },
+      {
+       "id": "CPMK0113",
+       "d": "Mampu menjelaskan konsep dasar ilmu dakwah dan mengidentifikasi metode dakwah yang efektif",
+       "k": [
+        "131301RK2"
+       ]
+      },
+      {
+       "id": "CPMK0114",
+       "d": "Mampu menerapkan komunikasi dakwah yang efektif dan merancang materi dakwah sesuai konteks audiens",
+       "k": [
+        "131301RK2"
+       ]
+      },
+      {
+       "id": "CPMK0115",
+       "d": "Mampu menerapkan nilai-nilai dakwah dalam profesionalisme bidang teknologi informasi",
+       "k": [
+        "131301RK2"
+       ]
+      },
+      {
+       "id": "CPMK0116",
+       "d": "Mampu menerapkan prinsip integritas, kejujuran akademik, privasi, dan keamanan data dalam pengembangan sistem",
+       "k": [
+        "131307RP2"
+       ]
+      },
+      {
+       "id": "CPMK0118",
+       "d": "Mampu memahami etika Islam dalam pengembangan teknologi dan menerapkan nilai Islam dalam praktik komputasi",
+       "k": [
+        "131401RK2"
+       ]
+      },
+      {
+       "id": "CPMK0119",
+       "d": "Mampu bekerja kolaboratif dalam tim, menunjukkan integritas, dan mempresentasikan hasil proyek",
+       "k": [
+        "131504RP4",
+        "131605RP3"
+       ]
+      },
+      {
+       "id": "CPMK0121",
+       "d": "Mampu melaksanakan program kerja secara kolaboratif dan menerapkan keilmuan SI dalam pemberdayaan masyarakat",
+       "k": [
+        "131706RP3"
+       ]
+      },
+      {
+       "id": "CPMK0122",
+       "d": "Mampu menunjukkan sikap bertanggung jawab, berkomunikasi efektif, dan menyusun laporan KKN",
+       "k": [
+        "131706RP3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL02",
+     "t": "Konsep SI & keputusan",
+     "d": "Mampu memahami, menganalisis permasalahan computing yang kompleks, dan menilai konsep dasar serta peran sistem informasi dalam mengelola data dan memberikan rekomendasi pengambilan keputusan pada sistem organisasi.",
+     "m": [
+      {
+       "id": "CPMK0201",
+       "d": "Mampu menerapkan konsep himpunan, logika proposisi, dan metode pembuktian matematika untuk pemecahan masalah komputasi",
+       "k": [
+        "131104RP3"
+       ]
+      },
+      {
+       "id": "CPMK0202",
+       "d": "Mampu menganalisis relasi, fungsi, dan graf untuk merepresentasikan permasalahan sistem informasi",
+       "k": [
+        "131104RP3"
+       ]
+      },
+      {
+       "id": "CPMK0203",
+       "d": "Mampu menerapkan kombinatorik, teori bilangan, dan algoritma rekursi dalam pemecahan masalah computing yang kompleks",
+       "k": [
+        "131104RP3"
+       ]
+      },
+      {
+       "id": "CPMK0204",
+       "d": "Mampu menjelaskan konsep dasar manajemen (POAC) dan fungsi-fungsi bisnis dalam organisasi",
+       "k": [
+        "131105RP2"
+       ]
+      },
+      {
+       "id": "CPMK0205",
+       "d": "Mampu menganalisis lingkungan bisnis (internal dan eksternal) serta proses pengambilan keputusan bisnis",
+       "k": [
+        "131105RP2"
+       ]
+      },
+      {
+       "id": "CPMK0206",
+       "d": "Mampu menganalisis permasalahan komputasi dan merancang solusi algoritma menggunakan struktur kontrol, fungsi, dan array",
+       "k": [
+        "131106RP3"
+       ]
+      },
+      {
+       "id": "CPMK0207",
+       "d": "Mampu mengimplementasikan algoritma (searching, sorting) dalam bahasa pemrograman dengan memperhatikan efisiensi dan kompleksitas",
+       "k": [
+        "131106RP3"
+       ]
+      },
+      {
+       "id": "CPMK0208",
+       "d": "Mampu menjelaskan konsep dasar teknologi informasi, perangkat keras, perangkat lunak, dan jaringan komputer",
+       "k": [
+        "131107RP3"
+       ]
+      },
+      {
+       "id": "CPMK0209",
+       "d": "Mampu menggunakan aplikasi perkantoran (word processor, spreadsheet, presentation) untuk produktivitas",
+       "k": [
+        "131107RP3"
+       ]
+      },
+      {
+       "id": "CPMK0210",
+       "d": "Mampu menganalisis peran dan dampak teknologi informasi dalam berbagai bidang kehidupan",
+       "k": [
+        "131107RP3"
+       ]
+      },
+      {
+       "id": "CPMK0211",
+       "d": "Mampu menjelaskan konsep dasar sistem informasi, komponen sistem informasi, dan jenis-jenis sistem informasi (TPS, MIS, DSS, EIS)",
+       "k": [
+        "131108RP3"
+       ]
+      },
+      {
+       "id": "CPMK0212",
+       "d": "Mampu menganalisis peran sistem informasi dalam fungsi bisnis dan keunggulan kompetitif organisasi",
+       "k": [
+        "131108RP3"
+       ]
+      },
+      {
+       "id": "CPMK0213",
+       "d": "Mampu mengevaluasi dampak sistem informasi pada organisasi dan masyarakat",
+       "k": [
+        "131108RP3"
+       ]
+      },
+      {
+       "id": "CPMK0214",
+       "d": "Mampu menganalisis peran sistem informasi dalam fungsi bisnis organisasi dan mengidentifikasi jenisjenis sistem informasi (TPS, MIS, DSS, EIS, ES)",
+       "k": [
+        "131302RP4"
+       ]
+      },
+      {
+       "id": "CPMK0215",
+       "d": "Mampu mengevaluasi dampak teknologi informasi pada proses bisnis dan menganalisis keunggulan kompetitif melalui sistem informasi",
+       "k": [
+        "131302RP4"
+       ]
+      },
+      {
+       "id": "CPMK0216",
+       "d": "Mampu mengidentifikasi permasalahan nyata, merancang solusi sistem informasi, dan menyusun project charter",
+       "k": [
+        "131504RP4"
+       ]
+      },
+      {
+       "id": "CPMK0217",
+       "d": "Mampu menerapkan decomposition, pattern recognition, dan abstraction untuk memecahkan masalah kompleks",
+       "k": [
+        "131506RP3"
+       ]
+      },
+      {
+       "id": "CPMK0218",
+       "d": "Mampu merancang algoritma efisien dan menerapkan computational thinking dalam berbagai domain",
+       "k": [
+        "131506RP3"
+       ]
+      },
+      {
+       "id": "CPMK0219",
+       "d": "Mampu menggunakan tools untuk computational thinking dan mengevaluasi efektivitas solusi",
+       "k": [
+        "131506RP3"
+       ]
+      },
+      {
+       "id": "CPMK0221",
+       "d": "Mampu melakukan analisis Big Data dengan tools (Hive, Pig) dan merancang solusi Big Data untuk bisnis",
+       "k": [
+        "131508AM3"
+       ]
+      },
+      {
+       "id": "CPMK0222",
+       "d": "Mampu mengidentifikasi masalah keputusan dan menerapkan metode MCDM (AHP, TOPSIS, SAW)",
+       "k": [
+        "131705AM3"
+       ]
+      },
+      {
+       "id": "CPMK0223",
+       "d": "Mampu merancang dan membangun sistem pendukung keputusan sederhana",
+       "k": [
+        "131705AM3"
+       ]
+      },
+      {
+       "id": "CPMK0224",
+       "d": "Mampu melakukan penelitian sesuai metodologi ilmiah dan menganalisis serta memecahkan masalah kompleks",
+       "k": [
+        "131803RP4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL03",
+     "t": "Basis data",
+     "d": "Mampu memahami, merancang, menggunakan sistem manajemen basis data, serta mengolah dan menganalisa data dengan peralatan dan metode pengolahan data",
+     "m": [
+      {
+       "id": "CPMK0301",
+       "d": "Mampu menerapkan konsep probabilitas dan distribusi probabilitas untuk analisis data",
+       "k": [
+        "131204RP3"
+       ]
+      },
+      {
+       "id": "CPMK0302",
+       "d": "Mampu menganalisis kebutuhan data dan merancang model data konseptual (ERD) serta skema basis data relasional dengan normalisasi",
+       "k": [
+        "131206RP4"
+       ]
+      },
+      {
+       "id": "CPMK0303",
+       "d": "Mampu mengimplementasikan basis data menggunakan SQL (DDL, DML) dan merancang query kompleks",
+       "k": [
+        "131206RP4"
+       ]
+      },
+      {
+       "id": "CPMK0304",
+       "d": "Mampu mengoptimalkan kinerja basis data dan menerapkan konsep transaksi, concurrency, dan recovery",
+       "k": [
+        "131206RP4"
+       ]
+      },
+      {
+       "id": "CPMK0305",
+       "d": "Mampu mengintegrasikan aplikasi OOP dengan database menggunakan JDBC/ORM",
+       "k": [
+        "131305RP3"
+       ]
+      },
+      {
+       "id": "CPMK0306",
+       "d": "Mampu memahami konsep Big Data (5V) dan arsitektur Big Data (Hadoop ecosystem, HDFS, MapReduce)",
+       "k": [
+        "131508AM3"
+       ]
+      },
+      {
+       "id": "CPMK0307",
+       "d": "Mampu menggunakan Hadoop, Spark, dan NoSQL database untuk processing dan storage data besar",
+       "k": [
+        "131508AM3"
+       ]
+      },
+      {
+       "id": "CPMK0308",
+       "d": "Mampu menerapkan algoritma ML, melakukan data preprocessing, dan membangun model prediksi dengan Python",
+       "k": [
+        "131602RP3"
+       ]
+      },
+      {
+       "id": "CPMK0309",
+       "d": "Mampu menganalisis kebutuhan informasi bisnis dan merancang data warehouse (Star Schema, Snowflake)",
+       "k": [
+        "131604RP3"
+       ]
+      },
+      {
+       "id": "CPMK0310",
+       "d": "Mampu mengimplementasikan ETL process, menerapkan OLAP, dan menggunakan tools BI (Power BI/Tableau)",
+       "k": [
+        "131604RP3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL04",
+     "t": "Pengembangan sistem",
+     "d": "Mampu memahami dan menggunakan berbagai metodologi pengembangan sistem beserta alat pemodelan sistem serta menganalisis kebutuhan pengguna dalam membangun sistem informasi yang berkualitas untuk mencapai tujuan organisasi",
+     "m": [
+      {
+       "id": "CPMK0401",
+       "d": "Mampu menggunakan tools pemrograman (IDE, debugger) untuk mengembangkan dan menguji program",
+       "k": [
+        "131106RP3"
+       ]
+      },
+      {
+       "id": "CPMK0402",
+       "d": "Mampu merancang dan mengimplementasikan halaman web responsif menggunakan HTML5, CSS3, dan framework CSS",
+       "k": [
+        "131205RP3"
+       ]
+      },
+      {
+       "id": "CPMK0403",
+       "d": "Mampu mengimplementasikan interaktivitas dan manipulasi DOM menggunakan JavaScript",
+       "k": [
+        "131205RP3"
+       ]
+      },
+      {
+       "id": "CPMK0404",
+       "d": "Mampu mengembangkan aplikasi web dinamis dengan integrasi database dan menerapkan konsep keamanan dasar",
+       "k": [
+        "131205RP3"
+       ]
+      },
+      {
+       "id": "CPMK0405",
+       "d": "Mampu menganalisis kebutuhan integrasi dan proses bisnis dalam organisasi",
+       "k": [
+        "131304RP3"
+       ]
+      },
+      {
+       "id": "CPMK0406",
+       "d": "Mampu menerapkan konsep OOP (encapsulation, inheritance, polymorphism, abstraction) dalam pemrograman",
+       "k": [
+        "131305RP3"
+       ]
+      },
+      {
+       "id": "CPMK0407",
+       "d": "Mampu mengimplementasikan exception handling, collection framework, dan file I/O dalam program",
+       "k": [
+        "131305RP3"
+       ]
+      },
+      {
+       "id": "CPMK0408",
+       "d": "Mampu merancang aplikasi menggunakan design pattern sederhana",
+       "k": [
+        "131305RP3"
+       ]
+      },
+      {
+       "id": "CPMK0409",
+       "d": "Mampu menganalisis customer experience dalam era digital dan menerapkan change management dalam transformasi digital",
+       "k": [
+        "131306RP4"
+       ]
+      },
+      {
+       "id": "CPMK0410",
+       "d": "Mampu menganalisis kebutuhan pengguna, proses bisnis organisasi, dan mengidentifikasi kebutuhan fungsional dan non-fungsional sistem",
+       "k": [
+        "131404RP4"
+       ]
+      },
+      {
+       "id": "CPMK0411",
+       "d": "Mampu merancang model sistem menggunakan UML (Use Case, Class, Sequence, Activity Diagram) dan BPMN",
+       "k": [
+        "131404RP4"
+       ]
+      },
+      {
+       "id": "CPMK0412",
+       "d": "Mampu merancang user interface, database, dan menyusun Software Requirement Specification (SRS)",
+       "k": [
+        "131404RP4"
+       ]
+      },
+      {
+       "id": "CPMK0413",
+       "d": "Mampu merancang dan mengimplementasikan user interface mobile yang responsif dengan navigasi yang baik",
+       "k": [
+        "131405RP3"
+       ]
+      },
+      {
+       "id": "CPMK0414",
+       "d": "Mampu mengimplementasikan penyimpanan data lokal dan integrasi dengan REST API",
+       "k": [
+        "131405RP3"
+       ]
+      },
+      {
+       "id": "CPMK0415",
+       "d": "Mampu merancang dan membangun aplikasi mobile lengkap dengan menerapkan Material Design principles",
+       "k": [
+        "131405RP3"
+       ]
+      },
+      {
+       "id": "CPMK0416",
+       "d": "Mampu merancang test case dan menerapkan black box testing techniques (equivalence partitioning, boundary value)",
+       "k": [
+        "131502RP3"
+       ]
+      },
+      {
+       "id": "CPMK0417",
+       "d": "Mampu menerapkan white box testing, automation testing (Selenium, JUnit), dan performance testing (JMeter)",
+       "k": [
+        "131502RP3"
+       ]
+      },
+      {
+       "id": "CPMK0418",
+       "d": "Mampu mengidentifikasi permasalahan nyata, merancang solusi sistem informasi, dan menyusun project charter",
+       "k": [
+        "131504RP4"
+       ]
+      },
+      {
+       "id": "CPMK0419",
+       "d": "Mampu mengimplementasikan sistem informasi lengkap dengan melakukan testing dan menyusun dokumentasi teknis",
+       "k": [
+        "131504RP4"
+       ]
+      },
+      {
+       "id": "CPMK0420",
+       "d": "Mampu merumuskan masalah penelitian, melakukan kajian literatur sistematis, dan merancang kerangka penelitian",
+       "k": [
+        "131505RP3"
+       ]
+      },
+      {
+       "id": "CPMK0422",
+       "d": "Mampu memahami prinsip HCI, psikologi kognitif, dan mengidentifikasi kebutuhan pengguna",
+       "k": [
+        "131609AM3"
+       ]
+      },
+      {
+       "id": "CPMK0423",
+       "d": "Mampu merancang user interface dengan prinsip usability dan membuat prototype interaktif",
+       "k": [
+        "131609AM3"
+       ]
+      },
+      {
+       "id": "CPMK0424",
+       "d": "Mampu melakukan usability testing dan menerapkan accessibility guidelines",
+       "k": [
+        "131609AM3"
+       ]
+      },
+      {
+       "id": "CPMK0425",
+       "d": "Mampu melakukan penelitian sesuai metodologi ilmiah dan menganalisis serta memecahkan masalah kompleks",
+       "k": [
+        "131803RP4"
+       ]
+      },
+      {
+       "id": "CPMK0426",
+       "d": "Mampu mengimplementasikan sistem/solusi dan melakukan analisis data dengan metode yang tepat",
+       "k": [
+        "131803RP4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL05",
+     "t": "Etika informasi",
+     "d": "Mampu memahami dan menerapkan kode etik organisasi dalam penggunaan informasi maupun data pada perancangan dan implementasi suatu sistem",
+     "m": [
+      {
+       "id": "CPMK0501",
+       "d": "Mampu memahami kode etik profesi IT (ACM, IEEE) dan menganalisis dilema etika dalam praktik teknologi informasi",
+       "k": [
+        "131307RP2"
+       ]
+      },
+      {
+       "id": "CPMK0502",
+       "d": "Mampu menerapkan prinsip integritas, kejujuran akademik, privasi, dan keamanan data dalam pengembangan sistem",
+       "k": [
+        "131307RP2"
+       ]
+      },
+      {
+       "id": "CPMK0503",
+       "d": "Mampu menganalisis tanggung jawab sosial profesional IT dan etika penggunaan AI dan data",
+       "k": [
+        "131307RP2"
+       ]
+      },
+      {
+       "id": "CPMK0504",
+       "d": "Mampu merancang strategi pengembangan tim dan menerapkan kode etik dalam kepemimpinan",
+       "k": [
+        "131308RP3"
+       ]
+      },
+      {
+       "id": "CPMK0505",
+       "d": "Mampu memahami etika Islam dalam pengembangan teknologi dan menerapkan nilai Islam dalam praktik komputasi",
+       "k": [
+        "131401RK2"
+       ]
+      },
+      {
+       "id": "CPMK0506",
+       "d": "Mampu menganalisis isu halal-haram dalam teknologi digital dan merancang solusi teknologi yang sesuai syariah",
+       "k": [
+        "131401RK2"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL06",
+     "t": "Strategi SI",
+     "d": "Memiliki kemampuan merencanakan, menerapkan, memelihara serta meningkatkan sistem informasi organisasi untuk mencapai tujuan dan sasaran organisasi yang strategis baik jangka pendek maupun jangka panjang.",
+     "m": [
+      {
+       "id": "CPMK0601",
+       "d": "Mampu merancang strategi sistem informasi dan menyusun proposal implementasi sistem informasi untuk organisasi",
+       "k": [
+        "131302RP4",
+        "131304RP3"
+       ]
+      },
+      {
+       "id": "CPMK0602",
+       "d": "Mampu menganalisis sistem informasi enterprise (ERP, CRM, SCM) dan mengevaluasi infrastruktur TI organisasi",
+       "k": [
+        "131302RP4"
+       ]
+      },
+      {
+       "id": "CPMK0603",
+       "d": "Mampu menjelaskan konsep dasar jaringan komputer, model OSI/TCPIP, dan protokol jaringan",
+       "k": [
+        "131303RP3"
+       ]
+      },
+      {
+       "id": "CPMK0604",
+       "d": "Mampu mengkonfigurasi perangkat jaringan (switch, router), menerapkan pengalamatan IP dan subnetting",
+       "k": [
+        "131303RP3"
+       ]
+      },
+      {
+       "id": "CPMK0605",
+       "d": "Mampu merancang arsitektur jaringan untuk organisasi dan melakukan troubleshooting jaringan",
+       "k": [
+        "131303RP3"
+       ]
+      },
+      {
+       "id": "CPMK0606",
+       "d": "Mampu menjelaskan konsep sistem terintegrasi dan arsitektur integrasi (SOA, ESB, Middleware)",
+       "k": [
+        "131304RP3"
+       ]
+      },
+      {
+       "id": "CPMK0607",
+       "d": "Mampu mengevaluasi solusi ERP dan merancang strategi implementasi sistem terintegrasi",
+       "k": [
+        "131108RP3",
+        "131304RP3"
+       ]
+      },
+      {
+       "id": "CPMK0608",
+       "d": "Mampu menganalisis kematangan digital organisasi dan dampak transformasi digital pada model bisnis",
+       "k": [
+        "131306RP4"
+       ]
+      },
+      {
+       "id": "CPMK0609",
+       "d": "Mampu merancang strategi transformasi digital dan digital transformation roadmap untuk organisasi",
+       "k": [
+        "131306RP4"
+       ]
+      },
+      {
+       "id": "CPMK0610",
+       "d": "Mampu menganalisis ancaman dan kerentanan jaringan serta mengidentifikasi jenis-jenis serangan jaringan",
+       "k": [
+        "131402RP3"
+       ]
+      },
+      {
+       "id": "CPMK0611",
+       "d": "Mampu mengimplementasikan firewall, VPN, IDS/IPS, dan enkripsi untuk keamanan jaringan",
+       "k": [
+        "131402RP3"
+       ]
+      },
+      {
+       "id": "CPMK0612",
+       "d": "Mampu melakukan penetration testing dan merancang kebijakan keamanan jaringan",
+       "k": [
+        "131402RP3"
+       ]
+      },
+      {
+       "id": "CPMK0614",
+       "d": "Mampu merancang user interface, database, dan menyusun Software Requirement Specification (SRS)",
+       "k": [
+        "131403RP4"
+       ]
+      },
+      {
+       "id": "CPMK0615",
+       "d": "Mampu menganalisis ancaman dan kerentanan sistem informasi serta memahami konsep kriptografi dan enkripsi",
+       "k": [
+        "131407RP3"
+       ]
+      },
+      {
+       "id": "CPMK0616",
+       "d": "Mampu menerapkan autentikasi, otorisasi, secure coding practices, dan menganalisis keamanan aplikasi web (OWASP Top 10)",
+       "k": [
+        "131108RP3",
+        "131407RP3"
+       ]
+      },
+      {
+       "id": "CPMK0617",
+       "d": "Mampu melakukan security testing, merancang incident response plan, dan mengevaluasi compliance keamanan",
+       "k": [
+        "131407RP3"
+       ]
+      },
+      {
+       "id": "CPMK0618",
+       "d": "Mampu memahami framework IT governance (COBIT, ITIL, ISO 31000) dan menganalisis alignment strategi TI dan bisnis",
+       "k": [
+        "131501RP3"
+       ]
+      },
+      {
+       "id": "CPMK0619",
+       "d": "Mampu menerapkan proses tata kelola TI, menganalisis risiko TI, dan mengukur kinerja TI dengan balanced scorecard",
+       "k": [
+        "131501RP3"
+       ]
+      },
+      {
+       "id": "CPMK0620",
+       "d": "Mampu melakukan audit tata kelola TI dan mengevaluasi tingkat maturitas tata kelola TI organisasi",
+       "k": [
+        "131501RP3"
+       ]
+      },
+      {
+       "id": "CPMK0621",
+       "d": "Mampu melakukan defect tracking dan mengevaluasi kualitas software berdasarkan standar ISO 25010",
+       "k": [
+        "131502RP3"
+       ]
+      },
+      {
+       "id": "CPMK0622",
+       "d": "Mampu merencanakan audit sistem informasi dan mengidentifikasi kontrol dalam sistem informasi",
+       "k": [
+        "131503RP3"
+       ]
+      },
+      {
+       "id": "CPMK0623",
+       "d": "Mampu melakukan audit aplikasi, database, dan keamanan menggunakan CAAT (Computer-Assisted Audit Techniques)",
+       "k": [
+        "131503RP3"
+       ]
+      },
+      {
+       "id": "CPMK0624",
+       "d": "Mampu menyusun laporan hasil audit dan mengevaluasi efektivitas kontrol sistem informasi",
+       "k": [
+        "131503RP3"
+       ]
+      },
+      {
+       "id": "CPMK0625",
+       "d": "Mampu mengimplementasikan sistem informasi lengkap dengan melakukan testing dan menyusun dokumentasi teknis",
+       "k": [
+        "131504RP4"
+       ]
+      },
+      {
+       "id": "CPMK0626",
+       "d": "Mampu memahami ITIL framework (Service Strategy, Design, Transition, Operation, CSI) dan merancang service portfolio",
+       "k": [
+        "131509AM3"
+       ]
+      },
+      {
+       "id": "CPMK0627",
+       "d": "Mampu menerapkan service operation (Incident, Problem, Event Management) dan mengukur kinerja layanan",
+       "k": [
+        "131509AM3"
+       ]
+      },
+      {
+       "id": "CPMK0628",
+       "d": "Mampu menggunakan ITSM tools dan merancang implementasi ITIL dalam organisasi",
+       "k": [
+        "131509AM3"
+       ]
+      },
+      {
+       "id": "CPMK0629",
+       "d": "Mampu menganalisis kebutuhan pelanggan dan memahami customer lifecycle (acquisition, retention, loyalty)",
+       "k": [
+        "131603RP3"
+       ]
+      },
+      {
+       "id": "CPMK0630",
+       "d": "Mampu merancang strategi CRM dan menggunakan CRM software (Salesforce, Zoho, Odoo)",
+       "k": [
+        "131603RP3"
+       ]
+      },
+      {
+       "id": "CPMK0631",
+       "d": "Mampu mengidentifikasi dan memodelkan proses bisnis dengan BPMN 2.0",
+       "k": [
+        "131607AM3"
+       ]
+      },
+      {
+       "id": "CPMK0632",
+       "d": "Mampu menganalisis proses bisnis AsIs, merancang To-Be, dan mengukur performa proses dengan KPI",
+       "k": [
+        "131607AM3"
+       ]
+      },
+      {
+       "id": "CPMK0633",
+       "d": "Mampu menerapkan continuous process improvement dan menggunakan BPMS tools",
+       "k": [
+        "131607AM3"
+       ]
+      },
+      {
+       "id": "CPMK0634",
+       "d": "Mampu memahami framework Enterprise Architecture (TOGAF, Zachman, FEAF) dan menganalisis arsitektur bisnis",
+       "k": [
+        "131608AM3"
+       ]
+      },
+      {
+       "id": "CPMK0635",
+       "d": "Mampu merancang arsitektur data, aplikasi, dan teknologi untuk organisasi",
+       "k": [
+        "131608AM3"
+       ]
+      },
+      {
+       "id": "CPMK0636",
+       "d": "Mampu melakukan gap analysis dan merancang roadmap transformasi arsitektur enterprise",
+       "k": [
+        "131608AM3"
+       ]
+      },
+      {
+       "id": "CPMK0637",
+       "d": "Mampu menganalisis supply chain network dan memahami strategi supply chain (push vs pull, lean vs agile)",
+       "k": [
+        "131702AM3"
+       ]
+      },
+      {
+       "id": "CPMK0638",
+       "d": "Mampu menerapkan inventory management, demand forecasting, dan menggunakan SCM software/ERP",
+       "k": [
+        "131702AM3"
+       ]
+      },
+      {
+       "id": "CPMK0639",
+       "d": "Mampu menganalisis supply chain performance dengan metrics SCOR",
+       "k": [
+        "131702AM3"
+       ]
+      },
+      {
+       "id": "CPMK0640",
+       "d": "Mampu memahami prinsip ekonomi Islam dan mengidentifikasi produk keuangan syariah",
+       "k": [
+        "131703AM3"
+       ]
+      },
+      {
+       "id": "CPMK0641",
+       "d": "Mampu menganalisis model bisnis Islamic fintech dan merancang produk Islamic fintech",
+       "k": [
+        "131703AM3"
+       ]
+      },
+      {
+       "id": "CPMK0642",
+       "d": "Mampu menganalisis regulasi fintech syariah dan merancang implementasi Islamic fintech",
+       "k": [
+        "131703AM3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL07",
+     "t": "Manajemen proyek",
+     "d": "Mampu memahami, mengidentifikasi dan menerapkan konsep, teknik dan metodologi manajemen proyek sistem informasi terintegrasi untuk peningkatan proses bisnis organisasi",
+     "m": [
+      {
+       "id": "CPMK0701",
+       "d": "Mampu merancang rencana bisnis sederhana dengan mempertimbangkan aspek manajemen dan strategi",
+       "k": [
+        "131105RP2"
+       ]
+      },
+      {
+       "id": "CPMK0702",
+       "d": "Mampu merancang strategi transformasi digital dan digital transformation roadmap untuk organisasi",
+       "k": [
+        "131306RP4"
+       ]
+      },
+      {
+       "id": "CPMK0703",
+       "d": "Mampu memahami PMBOK, melakukan inisiasi dan perencanaan proyek SI dengan membuat project charter dan WBS",
+       "k": [
+        "131403RP4"
+       ]
+      },
+      {
+       "id": "CPMK0704",
+       "d": "Mampu melakukan penjadwalan proyek (Gantt, CPM, PERT), estimasi biaya, dan alokasi sumber daya",
+       "k": [
+        "131403RP4"
+       ]
+      },
+      {
+       "id": "CPMK0705",
+       "d": "Mampu mengidentifikasi dan menganalisis risiko proyek serta melakukan monitoring dan controlling proyek dengan EVM",
+       "k": [
+        "131403RP4"
+       ]
+      },
+      {
+       "id": "CPMK0707",
+       "d": "Mampu menentukan metode pengumpulan data, merancang instrumen penelitian, dan memahami teknik analisis data",
+       "k": [
+        "131505RP3"
+       ]
+      },
+      {
+       "id": "CPMK0708",
+       "d": "Mampu memahami framework manajemen risiko (ISO 31000, COSO ERM) dan mengidentifikasi risiko dalam proyek SI",
+       "k": [
+        "131507AM3"
+       ]
+      },
+      {
+       "id": "CPMK0709",
+       "d": "Mampu menganalisis risiko (likelihood dan impact), merancang strategi mitigasi, dan membuat risk register",
+       "k": [
+        "131507AM3"
+       ]
+      },
+      {
+       "id": "CPMK0710",
+       "d": "Mampu melakukan monitoring risiko dan mengevaluasi efektivitas manajemen risiko",
+       "k": [
+        "131507AM3"
+       ]
+      },
+      {
+       "id": "CPMK0711",
+       "d": "Mampu menganalisis proses bisnis AsIs, merancang To-Be, dan mengukur performa proses dengan KPI",
+       "k": [
+        "131607AM3"
+       ]
+      },
+      {
+       "id": "CPMK0712",
+       "d": "Mampu mengimplementasikan sistem/solusi dan melakukan analisis data dengan metode yang tepat",
+       "k": [
+        "131803RP4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL08",
+     "t": "Komunikasi profesional",
+     "d": "Mampu berkomunikasi secara efektif, baik lisan maupun tulisan, dalam konteks profesional Sistem Informasi; menghasilkan dokumentasi teknis yang memenuhi standar akademik maupun industri; serta menilai, menerapkan, dan mematuhi etika profesi serta kaidah ilmiah dengan menjunjung tinggi nilai-nilai Islam.",
+     "m": [
+      {
+       "id": "CPMK0801",
+       "d": "Mampu menulis dokumen akademik (makalah, laporan) sesuai kaidah Bahasa Indonesia dengan struktur yang sistematis dan bahasa yang baku",
+       "k": [
+        "131103RN2"
+       ]
+      },
+      {
+       "id": "CPMK0802",
+       "d": "Mampu mempresentasikan gagasan secara lisan dengan jelas, sistematis, dan santun dalam konteks akademik",
+       "k": [
+        "131103RN2"
+       ]
+      },
+      {
+       "id": "CPMK0803",
+       "d": "Mampu menganalisis dan memperbaiki kesalahan penggunaan bahasa dalam teks ilmiah",
+       "k": [
+        "131103RN2"
+       ]
+      },
+      {
+       "id": "CPMK0804",
+       "d": "Mampu membaca dan memahami artikel teknis berbahasa Inggris dalam bidang sistem informasi dan teknologi",
+       "k": [
+        "131202RN2"
+       ]
+      },
+      {
+       "id": "CPMK0805",
+       "d": "Mampu menulis dokumentasi teknis sederhana dan email profesional dalam bahasa Inggris",
+       "k": [
+        "131202RN2"
+       ]
+      },
+      {
+       "id": "CPMK0806",
+       "d": "Mampu mempresentasikan topik sistem informasi dalam bahasa Inggris dan merespons pertanyaan dengan tepat",
+       "k": [
+        "131202RN2"
+       ]
+      },
+      {
+       "id": "CPMK0807",
+       "d": "Mampu melakukan user research, membuat user persona, dan information architecture",
+       "k": [
+        "131406RP3"
+       ]
+      },
+      {
+       "id": "CPMK0808",
+       "d": "Mampu melakukan usability testing dan menerapkan design system",
+       "k": [
+        "131406RP3"
+       ]
+      },
+      {
+       "id": "CPMK0809",
+       "d": "Mampu merumuskan masalah penelitian, melakukan kajian literatur sistematis, dan merancang kerangka penelitian",
+       "k": [
+        "131505RP3"
+       ]
+      },
+      {
+       "id": "CPMK0810",
+       "d": "Mampu menyusun proposal penelitian lengkap dengan menerapkan sitasi dan etika penelitian yang benar",
+       "k": [
+        "131505RP3"
+       ]
+      },
+      {
+       "id": "CPMK0811",
+       "d": "Mampu memahami prinsip desain, teori warna, dan tipografi serta menggunakan Adobe Photoshop dan Illustrator",
+       "k": [
+        "131510AM3"
+       ]
+      },
+      {
+       "id": "CPMK0812",
+       "d": "Mampu merancang visual identity, desain publikasi, dan desain digital",
+       "k": [
+        "131510AM3"
+       ]
+      },
+      {
+       "id": "CPMK0813",
+       "d": "Mampu menerapkan design thinking dalam project desain grafis",
+       "k": [
+        "131510AM3"
+       ]
+      },
+      {
+       "id": "CPMK0814",
+       "d": "Mampu melakukan kajian literatur sistematis dan merumuskan masalah penelitian yang tepat",
+       "k": [
+        "131802RP3"
+       ]
+      },
+      {
+       "id": "CPMK0815",
+       "d": "Mampu merancang metodologi penelitian dan menyusun proposal penelitian lengkap",
+       "k": [
+        "131802RP3"
+       ]
+      },
+      {
+       "id": "CPMK0816",
+       "d": "Mampu mempresentasikan proposal penelitian, merespon pertanyaan, dan merevisi proposal berdasarkan masukan",
+       "k": [
+        "131802RP3"
+       ]
+      },
+      {
+       "id": "CPMK0817",
+       "d": "Mampu menyusun dokumen skripsi/tugas akhir, mempresentasikan dan mempertahankan hasil penelitian",
+       "k": [
+        "131803RP4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL09",
+     "t": "Kolaborasi & wirausaha",
+     "d": "Lulusan mampu bekerja kolaboratif dan bertanggung jawab dalam tim untuk mencapai tujuan, menunjukkan kepemimpinan operasional dan sikap kewirausahaan dalam konteks profesional.",
+     "m": [
+      {
+       "id": "CPMK0901",
+       "d": "Mampu menganalisis teori kepemimpinan, gaya kepemimpinan, dan karakteristik pemimpin efektif",
+       "k": [
+        "131308RP3"
+       ]
+      },
+      {
+       "id": "CPMK0902",
+       "d": "Mampu menerapkan komunikasi kepemimpinan, teknik motivasi, dan resolusi konflik dalam tim",
+       "k": [
+        "131308RP3"
+       ]
+      },
+      {
+       "id": "CPMK0903",
+       "d": "Mampu merancang strategi pengembangan tim dan menerapkan kode etik dalam kepemimpinan",
+       "k": [
+        "131308RP3"
+       ]
+      },
+      {
+       "id": "CPMK0904",
+       "d": "Mampu bekerja kolaboratif dalam tim, menunjukkan integritas, dan mempresentasikan hasil proyek",
+       "k": [
+        "131504RP4"
+       ]
+      },
+      {
+       "id": "CPMK0905",
+       "d": "Mampu mengidentifikasi peluang bisnis digital dan merancang business model canvas",
+       "k": [
+        "131601RP3"
+       ]
+      },
+      {
+       "id": "CPMK0906",
+       "d": "Mampu melakukan customer development, membangun MVP (Minimum Viable Product), dan merancang strategi go-to-market",
+       "k": [
+        "131601RP3"
+       ]
+      },
+      {
+       "id": "CPMK0907",
+       "d": "Mampu membuat pitch deck dan mempresentasikan pitch startup kepada investor",
+       "k": [
+        "131601RP3"
+       ]
+      },
+      {
+       "id": "CPMK0908",
+       "d": "Mampu menganalisis model bisnis ecommerce dan platform e-commerce",
+       "k": [
+        "131606AM3"
+       ]
+      },
+      {
+       "id": "CPMK0909",
+       "d": "Mampu merancang strategi SEO, menerapkan SEM/Google Ads, dan social media marketing",
+       "k": [
+        "131606AM3"
+       ]
+      },
+      {
+       "id": "CPMK0910",
+       "d": "Mampu menganalisis metrics digital marketing dan merancang strategi ecommerce lengkap",
+       "k": [
+        "131606AM3"
+       ]
+      },
+      {
+       "id": "CPMK0911",
+       "d": "Mampu merancang proses rekrutmen dan seleksi serta program pelatihan dan pengembangan SDM",
+       "k": [
+        "131701AM3"
+       ]
+      },
+      {
+       "id": "CPMK0912",
+       "d": "Mampu merancang sistem penilaian kinerja dan memahami sistem kompensasi",
+       "k": [
+        "131701AM3"
+       ]
+      },
+      {
+       "id": "CPMK0913",
+       "d": "Mampu menganalisis employee relations, engagement, dan isu HRM kontemporer",
+       "k": [
+        "131701AM3"
+       ]
+      },
+      {
+       "id": "CPMK0915",
+       "d": "Mampu menerapkan teknik komunikasi, strategi dan taktik negosiasi dalam role play dan simulasi",
+       "k": [
+        "131704AM3"
+       ]
+      },
+      {
+       "id": "CPMK0916",
+       "d": "Mampu mengelola emosi dan konflik serta melakukan negosiasi lintas budaya",
+       "k": [
+        "131704AM3"
+       ]
+      },
+      {
+       "id": "CPMK0917",
+       "d": "Mampu mengidentifikasi permasalahan masyarakat dan merancang program kerja KKN yang relevan",
+       "k": [
+        "131706RP3"
+       ]
+      },
+      {
+       "id": "CPMK0918",
+       "d": "Mampu melaksanakan program kerja secara kolaboratif dan menerapkan keilmuan SI dalam pemberdayaan masyarakat",
+       "k": [
+        "131606AM3",
+        "131706RP3"
+       ]
+      },
+      {
+       "id": "CPMK0919",
+       "d": "Mampu menunjukkan sikap bertanggung jawab, berkomunikasi efektif, dan menyusun laporan KKN",
+       "k": [
+        "131706RP3"
+       ]
+      },
+      {
+       "id": "CPMK1001",
+       "d": "Mampu menerapkan statistika deskriptif untuk menyajikan dan menganalisis data dengan tabel dan grafik",
+       "k": [
+        "131204RP3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CPL10",
+     "t": "Analitik data",
+     "d": "Lulusan mampu merancang skema data pada tingkat konseptual, logis, dan fisik; melaksanakan integrasi serta transformasi data; menerapkan analitik data, termasuk teknik penambangan data tingkat dasar; dan mengkomunikasikan temuan melalui visualisasi serta dashboard interaktif untuk mendukung pengambilan keputusan berbasis data.",
+     "m": [
+      {
+       "id": "CPMK1023",
+       "d": "Mampu merancang dan membangun sistem pendukung keputusan sederhana",
+       "k": [
+        "131705AM3"
+       ]
+      },
+      {
+       "id": "CPMK1003",
+       "d": "Mampu memvisualisasikan data dalam bentuk grafik interaktif pada aplikasi web",
+       "k": [
+        "131205RP3"
+       ]
+      },
+      {
+       "id": "CPMK1004",
+       "d": "Mampu menganalisis kebutuhan data dan merancang model data konseptual (ERD) serta skema basis data relasional dengan normalisasi",
+       "k": [
+        "131206RP4"
+       ]
+      },
+      {
+       "id": "CPMK1005",
+       "d": "Mampu merancang dan membangun aplikasi mobile lengkap dengan menerapkan Material Design principles",
+       "k": [
+        "131405RP3"
+       ]
+      },
+      {
+       "id": "CPMK1006",
+       "d": "Mampu merancang wireframe, mockup high-fidelity, dan prototype interaktif menggunakan tools design",
+       "k": [
+        "131406RP3"
+       ]
+      },
+      {
+       "id": "CPMK1007",
+       "d": "Mampu mengintegrasikan data, menerapkan analitik, dan memvisualisasikan informasi dalam dashboard",
+       "k": [
+        "131504RP4"
+       ]
+      },
+      {
+       "id": "CPMK1008",
+       "d": "Mampu menggunakan tools untuk computational thinking dan mengevaluasi efektivitas solusi",
+       "k": [
+        "131506RP3"
+       ]
+      },
+      {
+       "id": "CPMK1011",
+       "d": "Mampu mengidentifikasi masalah bisnis yang dapat diselesaikan dengan AI dan memahami konsep supervised/unsupervised learning",
+       "k": [
+        "131602RP3",
+        "131604RP3"
+       ]
+      },
+      {
+       "id": "CPMK1012",
+       "d": "Mampu menerapkan algoritma ML, melakukan data preprocessing, dan membangun model prediksi dengan Python",
+       "k": [
+        "131602RP3",
+        "131604RP3"
+       ]
+      },
+      {
+       "id": "CPMK1013",
+       "d": "Mampu mengevaluasi performa model ML dan merancang implementasi AI dalam organisasi",
+       "k": [
+        "131602RP3",
+        "131604RP3"
+       ]
+      },
+      {
+       "id": "CPMK1014",
+       "d": "Mampu menganalisis data pelanggan untuk insights (customer segmentation, RFM analysis) dan memvisualisasikan hasil analisis",
+       "k": [
+        "131603RP3"
+       ]
+      },
+      {
+       "id": "CPMK1015",
+       "d": "Mampu menganalisis kebutuhan informasi bisnis dan merancang data warehouse (Star Schema, Snowflake)",
+       "k": [
+        "131604RP3"
+       ]
+      },
+      {
+       "id": "CPMK1016",
+       "d": "Mampu mengimplementasikan ETL process, menerapkan OLAP, dan menggunakan tools BI (Power BI/Tableau)",
+       "k": [
+        "131604RP3"
+       ]
+      },
+      {
+       "id": "CPMK1017",
+       "d": "Mampu merancang KPI dashboard, menerapkan data mining, dan mengevaluasi efektivitas sistem BI",
+       "k": [
+        "131604RP3"
+       ]
+      },
+      {
+       "id": "CPMK1018",
+       "d": "Mampu melakukan exploratory data analysis (EDA) dan menerapkan statistik deskriptif untuk analisis data",
+       "k": [
+        "131605RP3"
+       ]
+      },
+      {
+       "id": "CPMK1019",
+       "d": "Mampu membuat visualisasi dengan Python (Matplotlib, Seaborn, Plotly) dan tools BI",
+       "k": [
+        "131605RP3"
+       ]
+      },
+      {
+       "id": "CPMK1020",
+       "d": "Mampu menerapkan data storytelling dan merancang dashboard untuk pengambilan keputusan",
+       "k": [
+        "131605RP3"
+       ]
+      },
+      {
+       "id": "CPMK1021",
+       "d": "Mampu mengidentifikasi masalah keputusan dan menerapkan metode MCDM (AHP, TOPSIS, SAW)",
+       "k": [
+        "131705AM3"
+       ]
+      },
+      {
+       "id": "CPMK1022",
+       "d": "Mampu menerapkan model optimasi (Linear Programming) dan menggunakan tools DSS",
+       "k": [
+        "131705AM3"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
