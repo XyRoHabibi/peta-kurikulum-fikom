@@ -33,13 +33,13 @@ export default function Cari({ aktif, pilih }: { aktif: IdProdi | null; pilih?: 
   }
   const buka = fokus && !!kunci
   return (
-    <div className="group relative w-75 max-xl:w-60 max-md:static max-md:w-auto">
+    <div className="group relative md:w-52 xl:w-72 max-md:static max-md:w-auto">
       <button type="button" className="tombol-ikon md:hidden" aria-label="Cari mata kuliah" onClick={() => input.current?.focus()}><Search size={19} /></button>
       <div className="max-md:pointer-events-none max-md:absolute max-md:inset-x-3 max-md:top-2.5 max-md:z-10 max-md:opacity-0 max-md:focus-within:pointer-events-auto max-md:focus-within:opacity-100">
         <Search size={17} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-redup" aria-hidden />
         <input ref={input} value={q} type="search" role="combobox" aria-expanded={buka} aria-controls="hasil-cari" aria-autocomplete="list" aria-label="Cari mata kuliah"
           aria-activedescendant={buka && hasil[ke] ? `hasil-${ke}` : undefined} placeholder="Cari mata kuliah" autoComplete="off"
-          className="h-10 w-full rounded-lg bg-muka pr-10 pl-9.5 ring-1 ring-garis transition-shadow outline-none ring-inset placeholder:text-redup hover:ring-redup/50 focus:ring-2 focus:ring-kawat max-md:text-base"
+          className="h-10 w-full rounded-[10px] bg-muka pr-10 pl-9.5 ring-1 ring-garis transition-shadow outline-none ring-inset placeholder:text-redup hover:ring-redup/50 focus:ring-2 focus:ring-kawat max-md:text-base"
           onChange={(e) => { setQ(e.target.value); setKe(0) }} onFocus={() => setFokus(true)} onBlur={() => setFokus(false)}
           onKeyDown={(e) => {
             if (e.key === 'Escape') { e.preventDefault(); e.nativeEvent.stopImmediatePropagation(); tutup() }
@@ -54,11 +54,11 @@ export default function Cari({ aktif, pilih }: { aktif: IdProdi | null; pilih?: 
       </div>
       {buka && (
         <ul id="hasil-cari" role="listbox" aria-label="Hasil pencarian" onMouseDown={(e) => e.preventDefault()}
-          className="melayang absolute top-12 left-0 z-50 max-h-[min(500px,70dvh)] w-110 overflow-auto p-2 max-md:inset-x-2 max-md:top-15 max-md:w-auto">
+          className="melayang absolute top-12 right-0 z-50 max-h-[min(500px,70dvh)] w-110 overflow-auto p-2 max-md:inset-x-2 max-md:top-15 max-md:w-auto">
           {hasil.map(({ id, c }, i) => (
             <li key={id + c.kode} id={`hasil-${i}`} role="option" aria-selected={i === ke} onClick={() => ambil(i)} onMouseMove={() => i !== ke && setKe(i)}
               className="grid cursor-pointer grid-cols-[42px_1fr] items-center gap-3 rounded-lg p-2 aria-selected:bg-sorot">
-              <span className={`lencana size-10.5 text-base ${c.wajib ? `s${c.semester}` : 'sp'} transition-transform ${i === ke ? '-rotate-5' : ''}`}>{c.wajib ? c.semester : 'P'}</span>
+              <span className={`lencana rp r-${c.rumpun} ${c.wajib ? '' : 'lencana-pilihan'} size-10.5 text-base`}>{c.wajib ? c.semester : 'P'}</span>
               <span><span className="block leading-snug font-medium">{c.nama}</span><span className="text-[13px] text-redup">{PRODI[id].nama}, {c.kode}</span></span>
             </li>
           ))}

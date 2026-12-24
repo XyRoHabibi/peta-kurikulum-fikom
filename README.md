@@ -26,6 +26,10 @@ Teks alurnya ada di `lib/kontributor.ts`.
 
 Disintesis di `lib/suara.ts` dengan Web Audio, tanpa file audio. Pengguna bisa mematikannya lewat ikon pengeras suara.
 
+## Kredit
+
+Gagasan peta kurikulum interaktif ini terinspirasi dari [CourseViz Fasilkom UI](https://course.csui.dev). Desain, kode, dan datanya dibuat dan dikumpulkan sendiri.
+
 ## Data
 
 Semua data ada di `data/kurikulum.json`. Setiap mata kuliah: `k` kode, `n` nama, `s` SKS, `sem` semester, `w` wajib, `r` rumpun, `u` saran urutan, `d` deskripsi.

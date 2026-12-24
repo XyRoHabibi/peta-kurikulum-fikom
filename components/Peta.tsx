@@ -1,8 +1,9 @@
 'use client'
-import { Background, BackgroundVariant, Position, ReactFlow, useReactFlow, type Viewport } from '@xyflow/react'
-import { ChevronDown, Maximize, Minus, Plus, X } from 'lucide-react'
+import { Position, ReactFlow, useReactFlow, type Viewport } from '@xyflow/react'
+import { Maximize, Minus, Plus, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { mkCpl, SEMESTER, telusur } from '@/lib/kurikulum'
 import { useKecil, useLulus } from '@/lib/simpanan'
 import { garis, H, LEBAR, tata, W, xSemester } from '@/lib/tataletak'
@@ -22,17 +23,17 @@ const UKURAN = {
 const DEKAT = 0.8, LEBAR_PANEL = 456, TEPI = 40
 
 export default function Peta() {
-  const { prodi, mk, pilih, cpl, setCpl, jalur, setJalur, setRentang, perintah } = useApp()
+  const { prodi, mk, pilih, cpl, setCpl, rumpun, jalur, setJalur, setRentang, wadahZoom, perintah } = useApp()
   const [lulus] = useLulus(), kecil = useKecil(), rf = useReactFlow()
   const wadah = useRef<HTMLDivElement>(null), rentangLama = useRef('')
-  const [hover, setHover] = useState<string | null>(null), [zoom, setZoom] = useState(0.5), [ket, setKet] = useState(false), [gerak, setGerak] = useState(false)
+  const [hover, setHover] = useState<string | null>(null), [zoom, setZoom] = useState(0.5), [gerak, setGerak] = useState(false)
 
   const hulu = useMemo(() => mk ? telusur(prodi, mk, 'dari') : null, [prodi, mk])
   const hilir = useMemo(() => mk ? telusur(prodi, mk, 'ke') : null, [prodi, mk])
   const saring = useMemo(() => jalur && mk ? new Set([mk, ...hulu!, ...hilir!]) : null, [jalur, mk, hulu, hilir])
   const penuh = useMemo(() => tata(prodi, null), [prodi])
   const letak = useMemo(() => saring ? tata(prodi, saring) : penuh, [prodi, saring, penuh])
-  const sorotCpl = useMemo(() => { const c = prodi.cpl.find((x) => x.id === cpl); return c && c.m.length ? mkCpl(c) : null }, [prodi, cpl])
+  const sorotCpl = useMemo(() => { const c = prodi.cpl.find((x) => x.id === cpl); return rumpun ? new Set(prodi.mk.filter((m) => m.rumpun === rumpun).map((m) => m.kode)) : c && c.m.length ? mkCpl(c) : null }, [prodi, cpl, rumpun])
   const info = prodi.cpl.find((c) => c.id === cpl)
 
   /* Saat tata letak berubah, kartu meluncur dulu (transisi CSS), lalu garis digambar ulang. */
@@ -60,7 +61,7 @@ export default function Peta() {
   const edges = useMemo(() => {
     if (gerak) return []
     const a: EdgeUrutan[] = []
-    for (const c of prodi.mk) c.dari.forEach((s, i) => {
+    for (const c of prodi.mk) c.dari.forEach((s) => {
       if (!letak.posisi.has(c.kode) || !letak.posisi.has(s)) return
       let status: 'diam' | 'redup' | 'hulu' | 'hilir' = 'diam'
       if (mk) {
@@ -72,8 +73,8 @@ export default function Peta() {
       else if (sorotCpl) status = 'redup'
       const nyala = status === 'hulu' || status === 'hilir'
       if (letak.posisi.get(c.kode)!.pilihan && !nyala) return // garis ke pilihan hanya tampil saat disorot
-      const g = garis(letak, s, c.kode, c.semester * 3 + Number(c.kode[5]) + i)
-      a.push({ id: `${s}-${c.kode}`, source: s, target: c.kode, type: 'urutan', zIndex: nyala ? 1 : 0, data: { ...g, status, tunda: saring || letak.posisi.get(c.kode)!.pilihan ? 0 : 260 + (g.x1 / LEBAR) * 700 } })
+      const g = garis(letak, s, c.kode)
+      a.push({ id: `${s}-${c.kode}`, source: s, target: c.kode, type: 'urutan', zIndex: nyala ? 1 : 0, data: { d: g.d, status, tunda: saring || letak.posisi.get(c.kode)!.pilihan ? 0 : 260 + (g.x1 / LEBAR) * 700 } })
     })
     return a
   }, [prodi, letak, gerak, mk, hulu, hilir, sorotCpl, hover, saring])
@@ -85,7 +86,7 @@ export default function Peta() {
   }, [mk, kecil])
   const awal = useCallback((): Viewport => {
     const w = wadah.current!.clientWidth, z = kecil ? 0.5 : Math.min(0.9, Math.max(0.36, (w - 2 * TEPI) / LEBAR))
-    return { x: kecil ? 20 : (w - LEBAR * z) / 2, y: kecil ? 20 : 30, zoom: z }
+    return { x: kecil ? 20 : (w - LEBAR * z) / 2, y: 16, zoom: z }
   }, [kecil])
   const tampakkan = useCallback((kode: string) => {
     const p = letak.posisi.get(kode)
@@ -99,6 +100,11 @@ export default function Peta() {
 
   const pantau = useCallback((v: Viewport) => {
     setZoom(v.zoom)
+    /* Pola latar ikut bergerak bersama peta; ukurannya dilipatgandakan agar tetap terbaca di zoom kecil. */
+    let ubin = 172 * v.zoom
+    while (ubin < 84) ubin *= 2
+    const gaya = wadah.current!.style
+    gaya.setProperty('--ubin', `${ubin}px`); gaya.setProperty('--ux', `${v.x}px`); gaya.setProperty('--uy', `${v.y}px`)
     const w = ukuran().w, a = SEMESTER.filter((n) => { const x = (xSemester(n) + W / 2) * v.zoom + v.x; return x > 0 && x < w })
     const r: [number, number] | null = saring || !a.length || -v.y > (penuh.lajur - 160) * v.zoom ? null : [a[0], a[a.length - 1]]
     if (String(r) !== rentangLama.current) { rentangLama.current = String(r); setRentang(r) }
@@ -125,50 +131,33 @@ export default function Peta() {
 
   const semua = () => { const r = wadah.current!, z = Math.min((r.clientWidth - 80) / LEBAR, (r.clientHeight - 110) / letak.tinggi); rf.setViewport({ x: (r.clientWidth - LEBAR * z) / 2, y: 24, zoom: z }, { duration: 600 }) }
   const senter = (e: PointerEvent<HTMLDivElement>) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`) }
-  const panelBuka = !!mk && !kecil
 
   return (
     <div ref={wadah} className="peta absolute inset-0" data-dekat={zoom >= DEKAT} onPointerMove={senter}
       onClick={(e) => { const t = (e.target as HTMLElement).closest<HTMLElement>('[data-kode],[data-ke-pilihan]'); if (t?.dataset.kode) pilih(t.dataset.kode === mk ? null : t.dataset.kode); else if (t) perintah.current?.kePilihan() }}
       onPointerOver={(e) => { if (e.pointerType === 'mouse') setHover((e.target as HTMLElement).closest<HTMLElement>('[data-kode]')?.dataset.kode ?? null) }} onPointerLeave={() => setHover(null)}
       onFocus={(e) => { const t = e.target as HTMLElement; if (t.dataset.kode && t.matches(':focus-visible')) tampakkan(t.dataset.kode) }}>
+      <div className="pola" aria-hidden /><div className="pola pola-senter" aria-hidden />
       <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} nodesDraggable={false} nodesConnectable={false} nodesFocusable={false} edgesFocusable={false} elementsSelectable={false}
         zoomOnScroll zoomOnDoubleClick={false} minZoom={0.08} maxZoom={1.6}
-        onInit={() => { rf.setViewport(awal()); if (mk) tampakkan(mk) }} onMove={(_, v) => pantau(v)} onPaneClick={() => { if (mk) pilih(null) }}>
-        <Background id="titik" variant={BackgroundVariant.Dots} gap={28} size={2} className="titik" />
-        <Background id="senter" variant={BackgroundVariant.Dots} gap={28} size={2.6} className="senter" />
-      </ReactFlow>
+        onInit={() => { rf.setViewport(awal()); if (mk) tampakkan(mk) }} onMove={(_, v) => pantau(v)} onPaneClick={() => { if (mk) pilih(null) }} />
 
       <AnimatePresence>
         {info && !mk && (
-          <motion.div key={info.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="melayang absolute bottom-5 left-5 z-10 flex max-w-140 items-start gap-3 p-4 pr-3 max-md:right-17 max-md:bottom-20 max-md:left-3">
+          <motion.div key={info.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="melayang absolute bottom-24 left-6 z-10 flex max-w-140 items-start gap-3 p-4 pr-3 max-md:right-3 max-md:left-3">
             <p className="text-sm text-redup"><b className="font-semibold text-tinta">{info.t}</b> <span className="tabular-nums">({info.id})</span><br />{info.d}</p>
             <button type="button" className="tombol-ikon -mt-1.5" onClick={() => setCpl(null)} aria-label="Hapus sorotan capaian"><X size={18} /></button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <motion.div className="absolute right-5 bottom-5 z-10 flex items-end gap-2 max-md:right-3 max-md:bottom-20" initial={false} animate={{ x: panelBuka ? -LEBAR_PANEL + 12 : 0 }}>
-        <div className="melayang relative max-md:hidden">
-          <AnimatePresence>
-            {ket && (
-              <motion.div initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.98 }} transition={{ duration: 0.2 }} className="melayang absolute right-0 bottom-[calc(100%+8px)] grid w-80 origin-bottom-right gap-4 p-5 text-[13px] text-redup">
-                <div><p className="mb-1.5 text-sm font-semibold text-tinta">Warna kartu</p><div className="flex overflow-hidden rounded-[5px] ring-1 ring-garis">{SEMESTER.map((n) => <i key={n} className={`s${n} h-3.5 flex-1 bg-(--b)`} />)}</div><p className="mt-1.5">Makin akhir semesternya, makin pekat. Tepi putus-putus berarti mata kuliah pilihan.</p></div>
-                <div><p className="mb-1.5 text-sm font-semibold text-tinta">Saat mata kuliah dipilih</p><p className="flex items-center gap-2.5"><i className="h-0.75 w-7 rounded-full bg-kawat" />Sebaiknya dipelajari dulu</p><p className="flex items-center gap-2.5"><i className="h-0.75 w-7 rounded-full bg-emas" />Berguna untuk setelahnya</p></div>
-                <p>Garis adalah saran urutan belajar yang disusun dari topik mata kuliah, <b className="font-semibold text-tinta">bukan prasyarat resmi</b>.</p>
-                <p>Sumber: Curriculum App Fikom UMI, untuk TI dan SI. Pastikan rencana studi dengan bagian akademik.</p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <button type="button" aria-expanded={ket} onClick={() => setKet(!ket)} className="flex h-10.5 items-center gap-2 px-4 text-sm font-medium">Keterangan<ChevronDown size={16} className={`opacity-60 transition-transform ${ket ? '' : 'rotate-180'}`} aria-hidden /></button>
-        </div>
-        <div role="group" aria-label="Zoom" className="melayang flex overflow-hidden max-md:flex-col">
-          <button type="button" className="alat" onClick={() => rf.zoomOut({ duration: 250 })} aria-label="Perkecil"><Minus size={18} /></button>
-          <button type="button" className="alat w-13 text-[13px] font-medium tabular-nums" onClick={() => rf.setViewport(awal(), { duration: 600 })} aria-label={`Zoom ${Math.round(zoom * 100)} persen. Kembali ke tampilan awal`}>{Math.round(zoom * 100)}%</button>
-          <button type="button" className="alat" onClick={() => rf.zoomIn({ duration: 250 })} aria-label="Perbesar"><Plus size={18} /></button>
-          <button type="button" className="alat" onClick={semua} aria-label="Lihat seluruh peta"><Maximize size={17} /></button>
-        </div>
-      </motion.div>
+      {wadahZoom && createPortal(
+        <div role="group" aria-label="Zoom" className="flex border-l border-garis pl-1.5 max-md:hidden">
+          <button type="button" className="alat" onClick={() => rf.zoomOut({ duration: 250 })} aria-label="Perkecil"><Minus size={17} /></button>
+          <button type="button" className="alat w-12 text-[13px] font-medium tabular-nums" onClick={() => rf.setViewport(awal(), { duration: 600 })} aria-label={`Zoom ${Math.round(zoom * 100)} persen. Kembali ke tampilan awal`}>{Math.round(zoom * 100)}%</button>
+          <button type="button" className="alat" onClick={() => rf.zoomIn({ duration: 250 })} aria-label="Perbesar"><Plus size={17} /></button>
+          <button type="button" className="alat" onClick={semua} aria-label="Lihat seluruh peta"><Maximize size={16} /></button>
+        </div>, wadahZoom)}
     </div>
   )
 }

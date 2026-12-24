@@ -10,9 +10,9 @@ const baris = (Object.keys(RUMPUN) as Rumpun[]).map((r) => ({ r, a: sks('ti', r)
 const maks = Math.max(...baris.flatMap((x) => [x.a, x.b]))
 
 export default function Banding() {
-  const batang = (n: number, kiri: boolean) => (
+  const batang = (r: Rumpun, n: number, kiri: boolean) => (
     <div className={`flex items-center gap-3 ${kiri ? 'flex-row-reverse' : ''}`}>
-      <motion.i className={`h-9 rounded-md max-md:h-6 ${kiri ? 'bg-[var(--s6)] dark:bg-[var(--s8)]' : 'bg-emas'}`} initial={{ width: 0 }} animate={{ width: `${(n / maks) * 80}%` }} transition={{ type: 'spring', bounce: 0, duration: 0.9 }} />
+      <motion.i className={`rp r-${r} batang ${kiri ? 'batang-kiri' : ''} h-9 max-md:h-6`} initial={{ width: 0 }} animate={{ width: `${(n / maks) * 80}%` }} transition={{ type: 'spring', bounce: 0, duration: 0.9 }} />
       <span className="font-medium tabular-nums">{n}</span>
     </div>)
   const kolom = (judul: string, id: IdProdi, a: Mk[]) => (
@@ -28,7 +28,7 @@ export default function Banding() {
             <div className="mb-3 grid grid-cols-[1fr_230px_1fr] text-lg font-medium max-md:grid-cols-2"><span className="text-right max-md:text-left">Teknik Informatika</span><span className="max-md:hidden" /><span className="max-md:text-right">Sistem Informasi</span></div>
             {baris.map(({ r, a, b }) => (
               <div key={r} className="grid grid-cols-[1fr_230px_1fr] items-center border-t border-garis py-3 max-md:grid-cols-2 max-md:gap-x-2">
-                {batang(a, true)}<h2 className="px-4 text-center leading-snug font-medium max-md:col-span-2 max-md:row-start-1 max-md:pb-1.5">{RUMPUN[r]}</h2>{batang(b, false)}
+                {batang(r, a, true)}<h2 className="px-4 text-center leading-snug font-medium max-md:col-span-2 max-md:row-start-1 max-md:pb-1.5">{RUMPUN[r]}</h2>{batang(r, b, false)}
               </div>))}
             <p className="mt-3 text-[13px] text-redup">SKS wajib per rumpun. Pengelompokan rumpun disusun untuk situs ini, bukan ketetapan resmi.</p>
           </section>

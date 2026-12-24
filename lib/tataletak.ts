@@ -1,6 +1,6 @@
 import { SEMESTER, SEMESTER_PILIHAN, type Mk, type Prodi } from './kurikulum'
 
-export const W = 248, H = 104, GX = 84, GY = 30, ATAS = 84
+export const W = 248, H = 108, GX = 96, GY = 30, ATAS = 92
 const SX = W + GX, SY = H + GY
 export const LEBAR = 8 * SX - GX
 export const xSemester = (n: number) => (n - 1) * SX
@@ -53,30 +53,30 @@ export function tata(p: Prodi, saring: Set<string> | null): TataLetak {
   return { posisi, judul, tinggi, lajur: yp + 128 }
 }
 
-const bulat = (t: number[][], r: number) => {
+/** Garis bersudut 45 derajat seperti peta metro; sudutnya sama dengan sudut kartu. */
+const siku = (t: number[][], r: number) => {
   let d = `M${t[0]}`
   for (let i = 1; i < t.length - 1; i++) {
     const [a, b, c] = [t[i - 1], t[i], t[i + 1]]
-    const u = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, v = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1, q = Math.min(r, u / 2, v / 2)
-    d += `L${b[0] - ((b[0] - a[0]) / u) * q} ${b[1] - ((b[1] - a[1]) / u) * q}Q${b} ${b[0] + ((c[0] - b[0]) / v) * q} ${b[1] + ((c[1] - b[1]) / v) * q}`
+    const u = Math.hypot(b[0] - a[0], b[1] - a[1]), v = Math.hypot(c[0] - b[0], c[1] - b[1]), q = Math.min(r, u / 2, v / 2)
+    if (q < 0.5) continue
+    d += `L${b[0] - ((b[0] - a[0]) / u) * q} ${b[1] - ((b[1] - a[1]) / u) * q}L${b[0] + ((c[0] - b[0]) / v) * q} ${b[1] + ((c[1] - b[1]) / v) * q}`
   }
   return d + `L${t[t.length - 1]}`
 }
 
-/** Lengkung S antarkolom. Garis jauh berjalan di sela baris, garis ke pilihan turun ke lajur di bawah judul pilihan. */
-export function garis(t: TataLetak, a: string, b: string, i: number) {
+/** Rel antarkolom. Tiap baris punya jalurnya sendiri di sela kolom, sehingga garis dari kartu berbeda tidak menumpuk. */
+export function garis(t: TataLetak, a: string, b: string) {
   const A = t.posisi.get(a)!, B = t.posisi.get(b)!
-  const x1 = A.x + W, y1 = A.y + H / 2, x2 = B.x, y2 = B.y + H / 2, g = (i % 5) - 2
-  const S = (xa: number, ya: number, xb: number, yb: number) => `C${xa + (xb - xa) * 0.5} ${ya} ${xa + (xb - xa) * 0.5} ${yb} ${xb} ${yb}`
-  if (B.pilihan) {
-    const lajur = t.lajur + g * 7, ga = x1 + GX / 2 + g * 7, gb = x2 - GX / 2 + g * 7
-    return { d: bulat([[x1, y1], [ga, y1], [ga, lajur], [gb, lajur], [gb, y2], [x2, y2]], 22), x1, x2 }
-  }
-  if (B.kolom - A.kolom === 1) return { d: `M${x1} ${y1}${S(x1, y1, x2, y2)}`, x1, x2 }
+  const x1 = A.x + W, y1 = A.y + H / 2, x2 = B.x, y2 = B.y + H / 2
+  const rel = (p: Titik) => ((Math.round((p.y - ATAS) / SY) * 3) % 7 - 3) * 8
+  const ga = x1 + GX / 2 + rel(A), gb = x2 - GX / 2 + rel(A)
+  if (B.pilihan) { const l = t.lajur + rel(A) / 1.6; return { d: siku([[x1, y1], [ga, y1], [ga, l], [gb, l], [gb, y2], [x2, y2]], 16), x1 } }
+  if (B.kolom - A.kolom === 1) return { d: Math.abs(y1 - y2) < 1 ? `M${x1} ${y1}H${x2}` : siku([[x1, y1], [ga, y1], [ga, y2], [x2, y2]], 16), x1 }
   let lajur = 0, terbaik = Infinity
   for (let r = 0; r < 10; r++) {
     const l = ATAS + r * SY - GY / 2, biaya = Math.abs(l - y1) + Math.abs(l - y2) + r * 0.01
-    if (biaya < terbaik) { terbaik = biaya; lajur = l + g * 4 }
+    if (biaya < terbaik) { terbaik = biaya; lajur = l + rel(A) / 2.6 }
   }
-  return { d: `M${x1} ${y1}${S(x1, y1, x1 + GX, lajur)}H${x2 - GX}${S(x2 - GX, lajur, x2, y2)}`, x1, x2 }
+  return { d: siku([[x1, y1], [ga, y1], [ga, lajur], [gb, lajur], [gb, y2], [x2, y2]], 16), x1 }
 }

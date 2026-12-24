@@ -18,6 +18,8 @@ export type Cpl = { id: string; t: string; d: string; m: { id: string; d: string
 export type Prodi = { id: IdProdi; nama: string; mk: Mk[]; peta: Map<string, Mk>; cpl: Cpl[] }
 
 export const RUMPUN: Record<Rumpun, string> = mentah.rumpun
+/** Nama pendek rumpun untuk bilah sorotan. */
+export const RUMPUN_PENDEK: Record<Rumpun, string> = { i: 'Keislaman', m: 'Matematika', p: 'Pemrograman', s: 'Sistem & jaringan', d: 'Data & AI', b: 'Bisnis & profesi', r: 'Riset' }
 export const SEMESTER = [1, 2, 3, 4, 5, 6, 7, 8]
 export const SEMESTER_PILIHAN = [5, 6, 7]
 

@@ -38,7 +38,7 @@ function Bandul({ i, children }: { i: number; children: ReactNode }) {
 
 const Rute = () => (
   <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
-    <g fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="1.6"><path d="M-10 40H60C100 40 90 92 130 92H290" /><path d="M-10 118H50C90 118 92 66 132 66H190C226 66 220 26 256 26H290" /></g>
+    <g fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="1.6"><path d="M-10 34H52L84 66V112L98 126H290" /><path d="M-10 122H40L62 100V44L82 24H214L236 46H290" /></g>
     <path d="M-10 78H290" fill="none" stroke="#e5a93a" strokeOpacity=".75" strokeWidth="1.8" /><circle cx="42" cy="78" r="4" fill="#e5a93a" /><circle cx="238" cy="78" r="4" fill="#e5a93a" />
   </svg>
 )
@@ -114,7 +114,8 @@ export default function Kontributor({ acuan, buka }: { acuan: RefObject<HTMLDial
             <p className="mt-1 max-w-[56ch] text-redup">Menemukan data yang keliru atau punya ide fitur? Hubungi salah satu dari kami.</p></div>
           <button type="button" data-bunyi="" onClick={() => { bunyi.tutup(); tutup() }} className="tombol-ikon bg-sorot" aria-label="Tutup kontributor"><X size={19} /></button>
         </div>
-        <div className="panggung">{buka > 0 && <ul key={buka}>{KONTRIBUTOR.map((o, i) => <Kartu key={i} o={o} i={i} />)}<KartuAlur i={KONTRIBUTOR.length} /></ul>}</div>
+        <div className="panggung">{buka > 0 && <ul key={buka}>{KONTRIBUTOR.map((o, i) => <Kartu key={i} o={o} i={i} />)}<KartuAlur i={KONTRIBUTOR.length} /></ul>}
+          <p className="px-6 pb-6 text-center text-[13px] text-redup">Gagasan peta kurikulum ini terinspirasi dari <a className="font-medium text-tinta underline" href="https://course.csui.dev" target="_blank" rel="noreferrer">CourseViz Fasilkom UI</a>. Desain dan kodenya dibuat sendiri.</p></div>
       </div>
     </dialog>
   )
